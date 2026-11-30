@@ -7,6 +7,7 @@ import Sponsors from '@site/src/components/Sponsors';
 import * as I from '@site/src/components/home/Icons';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import type {LatestData, LatestRace} from '@site/plugins/latest';
+import type {YearSummary} from '@site/plugins/race-results/types';
 import {countryName, formatDate, formatDates, medal, ordinal, statusLabel, useLang, type Lang} from '@site/src/components/results/format';
 import styles from './index.module.css';
 
@@ -155,15 +156,38 @@ const follow = [
   {icon: I.Discord, name: 'Discord', handle: 'ZeroTasteGuy'},
 ];
 
+// Timing strip under the wordmark: all-time totals from /results, shown like a lap timer.
+function TimingStrip(): ReactNode {
+  const {totals} = (usePluginData('race-results') as {totals?: YearSummary} | undefined) ?? {};
+  if (!totals || !totals.races) return null;
+  const items = [
+    {n: totals.races, label: translate({id: 'home.timing.races', message: 'races'})},
+    {n: totals.podiums, label: translate({id: 'home.timing.podiums', message: 'podiums'})},
+    {n: totals.wins, label: translate({id: 'home.timing.wins', message: 'wins'})},
+    {n: totals.countries.length, label: translate({id: 'home.timing.countries', message: 'countries'})},
+  ];
+  return (
+    <Link to="/results/" className={styles.timing}>
+      {items.map(i => (
+        <span key={i.label} className={styles.timingItem}>
+          <span className={styles.timingNum}>{String(i.n).padStart(2, '0')}</span>
+          <span className={styles.timingLabel}>{i.label}</span>
+        </span>
+      ))}
+    </Link>
+  );
+}
+
 export default function Home(): ReactNode {
   const latest = useLatest();
   const lang = useLang();
   const about = useAbout();
   return (
     <Layout
+      title={translate({id: 'home.title', message: 'FPV racing tools, docs and race results'})}
       description={translate({
         id: 'home.description',
-        message: 'FPV tools, documentation and race results by maxd.ax.',
+        message: 'Free FPV tools that run in your browser, guides for each of them, build write-ups and every race result of FPV racer Max (MAXDAX).',
       })}>
       <div className={styles.heroBg} aria-hidden="true" />
       <main className={`container ${styles.page}`}>
@@ -171,6 +195,7 @@ export default function Home(): ReactNode {
           <Heading as="h1" className={styles.wordmark}>
             <span className={styles.wmAccent}>maxd</span>.ax
           </Heading>
+          <TimingStrip />
         </header>
 
         <div className={`glass ${styles.intro}`}>

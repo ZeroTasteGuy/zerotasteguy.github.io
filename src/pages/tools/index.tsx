@@ -42,9 +42,16 @@ function ToolCard({t}: {t: Tool}): ReactNode {
   const preview = useBaseUrl(t.preview);
   return (
     <article className={`site-card ${styles.card}`}>
-      {/* The whole preview opens the tool; the buttons below stay the keyboard path. */}
-      <Link className={styles.preview} to={t.to} target="_self" tabIndex={-1} aria-hidden="true">
-        <img src={preview} alt="" width={960} height={600} loading="lazy" decoding="async" />
+      {/* The preview opens the tool too (mouse and touch); keyboard users get the Open button below. */}
+      <Link className={styles.preview} to={t.to} target="_self" tabIndex={-1}>
+        <img
+          src={preview}
+          alt={translate({id: 'tools.previewAlt', message: 'Open {name} (screenshot)'}, {name: t.name})}
+          width={960}
+          height={600}
+          loading="lazy"
+          decoding="async"
+        />
       </Link>
       <div className={styles.body}>
         <Heading as="h2" className={styles.name}>
@@ -69,7 +76,7 @@ export default function Tools(): ReactNode {
   return (
     <Layout
       title={translate({id: 'tools.title', message: 'Tools'})}
-      description={translate({id: 'tools.description', message: 'Free browser tools for FPV drone pilots.'})}>
+      description={translate({id: 'tools.description', message: 'Free browser tools for FPV drone pilots: frame-accurate lap timing from video and an IMD channel calculator for 5.8 GHz.'})}>
       <main className="container margin-vert--xl">
         <Heading as="h1" className="section-title">
           <Translate id="tools.title">Tools</Translate>

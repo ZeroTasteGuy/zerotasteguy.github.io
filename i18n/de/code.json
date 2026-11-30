@@ -39,7 +39,7 @@
     "message": "Ich bin stellvertretender Leiter der Drohnenabteilung des TSV Korntal und mache {rd} bei Rennen des TSV Korntal und von Aircrasher. 2026 habe ich die {euc} in Aichtal mitorganisiert: 104 Piloten aus rund 21 Ländern."
   },
   "home.description": {
-    "message": "FPV-Tools, Anleitungen und Rennergebnisse von maxd.ax."
+    "message": "Kostenlose FPV-Tools, die direkt im Browser laufen, Anleitungen dazu, Projektberichte und alle Rennergebnisse von FPV-Racer Max (MAXDAX)."
   },
   "home.intro.title": {
     "message": "FPV-Tools, Anleitungen und Rennergebnisse"
@@ -66,7 +66,7 @@
     "message": "Tools"
   },
   "tools.description": {
-    "message": "Kostenlose Browser-Tools für FPV-Drohnenpiloten."
+    "message": "Kostenlose Browser-Tools für FPV-Piloten: bildgenaue Rundenzeiten aus Videos und ein IMD-Kanalrechner für 5,8 GHz."
   },
   "tools.intro": {
     "message": "Kostenlose Tools, die in deinem Browser laufen, gemacht für FPV-Drohnenpiloten."
@@ -81,7 +81,7 @@
     "message": "Alle Ergebnisse auf {source}"
   },
   "results.event.pageTitle": {
-    "message": "{event} – Rennergebnisse"
+    "message": "{event}"
   },
   "results.event.description": {
     "message": "Max' Ergebnis bei {event}, {date}."
@@ -489,7 +489,7 @@
     "message": "Länder"
   },
   "results.description": {
-    "message": "Max' FPV-Rennergebnisse mit Saisonübersicht."
+    "message": "Alle FPV-Rennen von Max (MAXDAX): Platz, Teilnehmerzahl, Klasse und Quelle für jedes Rennen, mit Saisonübersichten."
   },
   "results.empty": {
     "message": "Noch keine Rennergebnisse."
@@ -899,5 +899,23 @@
   },
   "home.sponsors.pause": {
     "message": "Sponsorenleiste anhalten"
+  },
+  "home.timing.races": {
+    "message": "Rennen"
+  },
+  "home.timing.podiums": {
+    "message": "Podien"
+  },
+  "home.timing.wins": {
+    "message": "Siege"
+  },
+  "home.timing.countries": {
+    "message": "Länder"
+  },
+  "home.title": {
+    "message": "FPV-Racing-Tools, Anleitungen und Rennergebnisse"
+  },
+  "tools.previewAlt": {
+    "message": "{name} öffnen (Screenshot)"
   }
 }
