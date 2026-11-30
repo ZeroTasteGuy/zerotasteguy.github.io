@@ -12,13 +12,14 @@
   --ifm-global-radius: 0.5rem;
   --ifm-code-font-size: 95%;
 
-  --ifm-color-primary: #d23c3c;
-  --ifm-color-primary-dark: #c33232;
-  --ifm-color-primary-darker: #b82f2f;
-  --ifm-color-primary-darkest: #982727;
-  --ifm-color-primary-light: #d75050;
-  --ifm-color-primary-lighter: #d95959;
-  --ifm-color-primary-lightest: #df7373;
+  /* #b8262b keeps 4.5:1 contrast on all the light greys (the old #d23c3c did not). */
+  --ifm-color-primary: #b8262b;
+  --ifm-color-primary-dark: #a62227;
+  --ifm-color-primary-darker: #9c2025;
+  --ifm-color-primary-darkest: #811b1e;
+  --ifm-color-primary-light: #c62a2f;
+  --ifm-color-primary-lighter: #cc3035;
+  --ifm-color-primary-lightest: #d6464b;
 
   --ifm-background-color: #f5f5f6;
   --ifm-background-surface-color: #ffffff;
@@ -26,7 +27,7 @@
   --site-panel-2: #f0f0f2;
   --site-line: #e2e2e6;
   --site-muted: #61616b;
-  --site-hex: rgba(210, 60, 60, 0.10);
+  --site-hex: rgba(184, 38, 43, 0.10);
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 
   /* Glass panels (Betaflight-style): see-through, blurred, rounded. */
@@ -38,7 +39,7 @@
   --glass-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.06);
   --glass-blur: blur(12px);
   --glass-radius: 16px;
-  --accent-tint: rgba(210, 60, 60, 0.12);
+  --accent-tint: rgba(184, 38, 43, 0.12);
   --tab-panel: #e9e9ec;
   --tab-panel-hover: #e2e2e6;
   --ifm-navbar-height: 5.25rem;
@@ -315,7 +316,7 @@ a.site-card:hover {
   font-family: 'Betaflight OSD', monospace;
 }
 .osd-cap {
-  color: var(--site-muted);
+  color: rgba(255, 255, 255, 0.82);
   font-size: 13px;
   margin-top: 8px;
 }
@@ -397,12 +398,19 @@ a.site-card:hover {
 .about-photo {
   display: block;
   width: 100%;
-  max-width: 480px;
   height: auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
+  object-position: 55% 40%;
   border-radius: 12px;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--glass-shadow);
+}
+@media (min-width: 997px) {
+  /* Big, wide crop on desktop: the red goggles are the picture. */
+  .about-photo {
+    aspect-ratio: 16 / 8;
+  }
 }
 .glass-page h2 {
   color: var(--ifm-color-primary);
@@ -410,4 +418,180 @@ a.site-card:hover {
 }
 .glass-page h2:not(:first-child) {
   margin-top: 1.5rem;
+}
+
+/* Links inside running text are underlined, so they do not rely on colour alone. */
+p a:not(.button),
+li a:not(.button):not(.menu__link):not(.table-of-contents__link):not(.footer__link-item):not(.dropdown__link):not(.pagination-nav__link):not(.breadcrumbs__link):not(.navbar__link),
+td a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 0.15s, text-decoration-thickness 0.15s;
+}
+p a:not(.button):hover,
+li a:not(.button):not(.menu__link):not(.table-of-contents__link):not(.footer__link-item):not(.dropdown__link):not(.pagination-nav__link):not(.breadcrumbs__link):not(.navbar__link):hover,
+td a:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+/* ---- Hover treatments ---- */
+/* Navbar links: an accent underline that scales in from the centre. */
+.navbar__item.navbar__link,
+.navbar__items > .dropdown > .navbar__link {
+  position: relative;
+}
+.navbar__item.navbar__link::after,
+.navbar__items > .dropdown > .navbar__link::before {
+  content: '';
+  position: absolute;
+  left: var(--ifm-navbar-item-padding-horizontal);
+  right: var(--ifm-navbar-item-padding-horizontal);
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ifm-color-primary);
+  transform: scaleX(0);
+  transition: transform 0.22s ease;
+}
+.navbar__item.navbar__link:hover::after,
+.navbar__item.navbar__link:focus-visible::after,
+.navbar__item.navbar__link--active::after,
+.navbar__items > .dropdown:hover > .navbar__link::before {
+  transform: scaleX(1);
+}
+.navbar__link--active::after {
+  opacity: 0.6;
+}
+
+/* Primary buttons: the fill sweeps in from the left, with a small lift. */
+.button--primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+}
+.button--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ifm-color-primary-darkest);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.button--primary:hover,
+.button--primary:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--ifm-color-primary) 55%, transparent);
+}
+.button--primary:hover::before,
+.button--primary:focus-visible::before {
+  transform: scaleX(1);
+}
+.button--secondary.button--outline {
+  transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.button--secondary.button--outline:hover {
+  transform: translateY(-1px);
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  background: transparent;
+}
+
+/* Cards: lift, an accent border and a deeper shadow. */
+.site-card,
+.pagination-nav__link {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+a.site-card:hover,
+.site-card:has(a:hover),
+.pagination-nav__link:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--ifm-color-primary) 45%, transparent);
+  box-shadow: 0 24px 30px -10px rgba(0, 0, 0, 0.18), 0 0 0 1px color-mix(in srgb, var(--ifm-color-primary) 25%, transparent);
+}
+
+/* Bigger close button in the mobile menu (was 21 px). */
+.navbar-sidebar__close {
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  margin-left: auto;
+  border-radius: 50%;
+}
+.navbar-sidebar__close:hover {
+  background: var(--glass-item-hover);
+}
+.navbar__toggle {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-grid;
+  place-items: center;
+}
+/* Small links (footer, table of contents, breadcrumbs) get at least 24 px to tap. */
+.footer__link-item,
+.table-of-contents__link,
+.breadcrumbs__link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+
+/* ---- Page transitions (src/pageTransitions.ts and cross-page via CSS) ---- */
+@view-transition {
+  navigation: auto;
+}
+.navbar {
+  view-transition-name: site-navbar;
+}
+::view-transition-old(root) {
+  animation: vt-out 0.28s ease both;
+}
+::view-transition-new(root) {
+  animation: vt-wipe 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+/* A red band rides on the edge of the wipe. */
+::view-transition-group(root) {
+  background: linear-gradient(100deg, transparent 0 46%, var(--ifm-color-primary) 46% 54%, transparent 54%) no-repeat;
+  background-size: 200% 100%;
+  animation: vt-band 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes vt-wipe {
+  from {
+    clip-path: polygon(0 0, 0 0, -12% 100%, -12% 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 112% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes vt-band {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .button--primary,
+  .site-card,
+  .pagination-nav__link {
+    transition: none;
+  }
 }

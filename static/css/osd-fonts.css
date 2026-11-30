@@ -1,10 +1,11 @@
+/* woff2 for the page (about a quarter of the size); the .ttf next to it stays for download and as a fallback. */
 @font-face {
   font-family: 'HDZero OSD';
-  src: url('/vltl/resolve/HDZeroOSD.ttf') format('truetype');
+  src: url('/vltl/resolve/HDZeroOSD.woff2') format('woff2'), url('/vltl/resolve/HDZeroOSD.ttf') format('truetype');
   font-display: swap;
 }
 @font-face {
   font-family: 'Betaflight OSD';
-  src: url('/vltl/resolve/BetaflightOSD.ttf') format('truetype');
+  src: url('/vltl/resolve/BetaflightOSD.woff2') format('woff2'), url('/vltl/resolve/BetaflightOSD.ttf') format('truetype');
   font-display: swap;
 }

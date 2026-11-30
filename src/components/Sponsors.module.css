@@ -5,8 +5,36 @@
 /* Endless logo strip inside a glass box: the list is rendered twice and the
    track slides by exactly one copy, so the loop has no visible jump. */
 .box {
+  position: relative;
   padding: 0.5rem 0;
   overflow: hidden;
+}
+/* Pause / play button in the corner of the strip. */
+.toggle {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--glass-bg-hover);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.15s, color 0.15s, border-color 0.15s;
+}
+.toggle:hover,
+.toggle:focus-visible {
+  opacity: 1;
+  color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+}
+.paused .track {
+  animation-play-state: paused;
 }
 .viewport {
   overflow: hidden;
@@ -53,6 +81,8 @@
   opacity: 1;
 }
 .logo {
+  width: auto;
+  height: auto;
   max-width: 100%;
   max-height: 72px;
   object-fit: contain;
@@ -87,6 +117,14 @@
     justify-content: center;
   }
   .item[aria-hidden='true'] {
+    display: none;
+  }
+  /* Nothing moves, so nothing needs fading out at the edges or a pause button. */
+  .viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .toggle {
     display: none;
   }
 }

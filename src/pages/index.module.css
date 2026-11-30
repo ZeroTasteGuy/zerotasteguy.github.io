@@ -72,11 +72,16 @@
   padding: 1.25rem 1.5rem;
   border-radius: var(--glass-radius);
   background: var(--glass-item);
+  border: 1px solid transparent;
   color: var(--ifm-font-color-base);
-  transition: background 0.15s;
+  transition: background 0.2s, transform 0.2s ease, border-color 0.2s, box-shadow 0.2s;
 }
-.latestCard:hover {
+.latestCard:hover,
+.latestCard:focus-visible {
   background: var(--glass-item-hover);
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--ifm-color-primary) 45%, transparent);
+  box-shadow: 0 18px 24px -12px rgba(0, 0, 0, 0.25);
   color: var(--ifm-font-color-base);
   text-decoration: none;
 }
@@ -151,15 +156,29 @@
   border-radius: 0 14px 14px 14px;
   background: var(--tab-panel);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
-  text-align: justify;
-  hyphens: auto;
+  text-wrap: pretty;
 }
 .tabPanel p {
   margin: 0;
 }
+.tabBox {
+  transition: transform 0.2s ease;
+}
+.tabBox:hover {
+  transform: translateY(-3px);
+}
 .tabBox:hover .tab,
 .tabBox:hover .tabPanel {
   --tab-panel: var(--tab-panel-hover);
+}
+.tabBox:hover .tabPanel {
+  box-shadow: 0 18px 24px -10px rgba(0, 0, 0, 0.22), inset 0 -2px 0 var(--ifm-color-primary);
+}
+.tabIcon {
+  transition: transform 0.25s ease;
+}
+.tabBox:hover .tabIcon {
+  transform: rotate(-8deg) scale(1.1);
 }
 
 /* Follow */
@@ -176,11 +195,15 @@
   padding: 1.25rem 1rem;
   border-radius: 12px;
   background: var(--glass-item);
+  border: 1px solid transparent;
   color: var(--ifm-font-color-base);
-  transition: background 0.15s;
+  transition: background 0.2s, transform 0.2s ease, border-color 0.2s;
 }
-a.followCard:hover {
+a.followCard:hover,
+a.followCard:focus-visible {
   background: var(--glass-item-hover);
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--ifm-color-primary) 45%, transparent);
   color: var(--ifm-font-color-base);
   text-decoration: none;
 }
@@ -192,6 +215,19 @@ a.followCard:hover {
   border-radius: 50%;
   background: var(--ifm-background-color);
   color: var(--ifm-font-color-base);
+}
+.avatar {
+  transition: background 0.2s, color 0.2s;
+}
+a.followCard:hover .avatar {
+  background: var(--ifm-color-primary);
+  color: #fff;
+}
+.more {
+  transition: transform 0.2s ease;
+}
+.more:hover {
+  transform: translateX(4px);
 }
 .followName {
   margin-top: 0.6rem;
@@ -208,7 +244,14 @@ a.followCard:hover {
     gap: 0.75rem;
     padding-top: 2rem;
   }
-  .tabPanel {
-    text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .latestCard,
+  .followCard,
+  .tabBox,
+  .tabIcon,
+  .more {
+    transition: none;
   }
 }

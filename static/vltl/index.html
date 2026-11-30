@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8"><script type="importmap">{"imports":{"mediabunny":"https://cdn.jsdelivr.net/npm/mediabunny@1.61.6/dist/bundles/mediabunny.min.mjs"}}</script><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141416"><meta name="description" content="Time FPV laps from video frame by frame, find your best 3 consecutive laps, and put live lap timers on your footage in DaVinci Resolve."><link rel="canonical" href="https://maxd.ax/vltl/"><meta property="og:type" content="website"><meta property="og:site_name" content="Video Lap Tracking Lab"><meta property="og:title" content="Video Lap Tracking Lab"><meta property="og:url" content="https://maxd.ax/vltl/"><meta property="og:description" content="Time FPV laps from video frame by frame, find your best 3 consecutive laps, and put live lap timers on your footage in DaVinci Resolve."><meta name="twitter:card" content="summary">
+<meta charset="utf-8"><script type="importmap">{"imports":{"mediabunny":"https://cdn.jsdelivr.net/npm/mediabunny@1.61.6/dist/bundles/mediabunny.min.mjs"}}</script><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141416"><meta name="description" content="Time FPV laps from video frame by frame, find your best 3 consecutive laps, and put live lap timers on your footage in DaVinci Resolve."><link rel="canonical" href="https://maxd.ax/vltl/"><meta property="og:type" content="website"><meta property="og:site_name" content="Video Lap Tracking Lab"><meta property="og:title" content="Video Lap Tracking Lab"><meta property="og:url" content="https://maxd.ax/vltl/"><meta property="og:description" content="Time FPV laps from video frame by frame, find your best 3 consecutive laps, and put live lap timers on your footage in DaVinci Resolve."><meta property="og:image" content="https://maxd.ax/img/og/vltl.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Video Lap Tracking Lab on maxd.ax"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://maxd.ax/img/og/vltl.png">
 <title>Video Lap Tracking Lab</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141416'/%3E%3Cg font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='27' fill='%23ef5b5b' text-anchor='middle'%3E%3Ctext x='16' y='28'%3EV%3C/text%3E%3Ctext x='48' y='28'%3EL%3C/text%3E%3Ctext x='16' y='57'%3ET%3C/text%3E%3Ctext x='48' y='57'%3EL%3C/text%3E%3C/g%3E%3Cg fill='%239a9aa3'%3E%3Crect x='27' y='19' width='10' height='3' rx='1.5'/%3E%3Crect x='27' y='48' width='10' height='3' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/mux.js@6.3.0/dist/mux.min.js" integrity="sha384-29f0hrh97Q8CHyA4ZR77MTG4b7N0ko/1NaExi09Qg+uKatLBrjaH9cTAv8WwN7g/" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/mediainfo.js@0.3.5/dist/umd/index.min.js" integrity="sha384-oYGDoM2xupGN3+61W+/b7Pi9HcaIFRlkPokhVG9ajYqLhsKLzRUt6Z+1zu1vky4s" crossorigin="anonymous"></script>
@@ -60,13 +60,13 @@
   --line:#e2e2e6;
   --text:#1c1e21;
   --muted:#61616b;
-  --accent:#d23c3c;
-  --accent-hover:#c33232;
+  --accent:#b8262b;        /* darker than before, so red text keeps 4.5:1 on the greys */
+  --accent-hover:#a62227;
   --accentText:#fff;
-  --accent-tint:rgba(210,60,60,.12);
+  --accent-tint:rgba(184,38,43,.12);
   --best:rgba(115,115,115,.1);
-  --danger:#c2510c;
-  --danger-tint:rgba(194,81,12,.12);
+  --danger:#9c3f08;
+  --danger-tint:rgba(156,63,8,.12);
   --star:#b7791f;
   --marker:#1c1e21;
   --video:#e9e9ec;
@@ -92,7 +92,25 @@ a:hover{text-decoration:underline}
 /* ---- Site navbar (same as maxd.ax: a floating glass pill) ---- */
 .navbar{display:flex;align-items:center;gap:4px;height:56px;padding:0 10px 0 18px;margin-bottom:22px;background:var(--glass);border:1px solid var(--border);border-radius:9999px;box-shadow:var(--shadow);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 .navbar a{color:var(--text);font-weight:600;font-size:15px;padding:6px 10px;border-radius:9999px}
+.navbar a{position:relative}
 .navbar a:hover{color:var(--accent);text-decoration:none}
+.navbar .navLink::after{content:"";position:absolute;left:10px;right:10px;bottom:1px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .22s ease}
+.navbar .navLink:hover::after,.navbar .navLink:focus-visible::after{transform:scaleX(1)}
+.iconBtn{transition:background .15s,color .15s}
+.iconBtn:hover{color:var(--accent)}
+/* Skip link: hidden until it gets keyboard focus. */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:9999px;background:var(--accent);color:var(--accentText);font-weight:700;transition:top .15s}
+.skip:focus{top:12px;text-decoration:none}
+main:focus{outline:none}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Page transitions to and from the other maxd.ax pages (same wipe as there). */
+@view-transition{navigation:auto}
+.navbar{view-transition-name:site-navbar}
+::view-transition-old(root){animation:vt-out .28s ease both}
+::view-transition-new(root){animation:vt-wipe .5s cubic-bezier(.65,0,.35,1) both}
+@keyframes vt-out{to{opacity:0;transform:translateX(-24px)}}
+@keyframes vt-wipe{from{clip-path:polygon(0 0,0 0,-12% 100%,-12% 100%)}to{clip-path:polygon(0 0,112% 0,100% 100%,0 100%)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 .navbar .brand{font-weight:800;letter-spacing:-.01em;padding-left:0}
 .navbar .crumb{color:var(--muted);opacity:.6;margin:0 10px 0 2px;font-size:18px}
 .navbar .navSpacer{flex:1}
@@ -120,7 +138,8 @@ a:hover{text-decoration:underline}
 
 /* ---- Buttons ---- */
 .btn{border:1px solid transparent;background:var(--item);color:var(--text);padding:7px 12px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;white-space:nowrap;transition:background .12s,color .12s,border-color .12s}
-.btn:hover:not(:disabled){background:var(--item-hover)}
+.btn:hover:not(:disabled){background:var(--item-hover);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn:active:not(:disabled),.play:active:not(:disabled),.record:active:not(:disabled){transform:translateY(1px)}
 .primary{display:inline-flex;align-items:center;gap:7px}
 .primary:hover:not(:disabled){border-color:var(--accent)}
 .btn.on,td button.on{color:var(--text);background:var(--item-hover);border-color:var(--accent)}
@@ -134,6 +153,7 @@ a:hover{text-decoration:underline}
 .play{min-width:120px;background:var(--item-hover);color:var(--text)}
 .play:hover:not(:disabled){background:color-mix(in srgb,var(--item-hover) 100%,var(--text) 8%)}
 .linkBtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
+.linkBtn:hover{text-decoration:underline;text-underline-offset:3px}
 .linkBtn:hover{text-decoration:underline}
 
 /* ---- Tooltip on the Copy Resolve script button ---- */
@@ -333,7 +353,7 @@ tr.starLap td:first-child{box-shadow:inset 3px 0 0 var(--star)}
 .ovBox{width:min(calc(100vw / var(--mz,1) - 32px),1180px);max-height:calc(94vh / var(--mz,1));overflow:auto}
 .ovTabs{display:flex;gap:2px;margin-right:auto;margin-left:14px;padding:3px;background:var(--panel2);border-radius:9999px}
 .ovTab{border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:9999px;font-size:13px;font-weight:600}
-.ovTab:hover{color:var(--text)}
+.ovTab:hover{color:var(--text);background:var(--item-hover)}
 .ovTab.on{background:var(--panel);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .ovGrid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:22px;margin-top:16px;align-items:start}
 @media (max-width:900px){.ovGrid{grid-template-columns:minmax(0,1fr)}}
@@ -388,6 +408,7 @@ tr.starLap td:first-child{box-shadow:inset 3px 0 0 var(--star)}
 .vidPick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .vidPick .btn{padding:4px 10px;font-size:12px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;cursor:pointer;color:var(--muted);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip:hover{color:var(--text);border-color:var(--accent)}
 .chip.on{color:var(--text);background:var(--item)}
 .chip input{display:none}
 .chip i{flex:none;width:10px;height:10px;border-radius:50%}
@@ -418,6 +439,24 @@ tr.starLap td:first-child{box-shadow:inset 3px 0 0 var(--star)}
   .layout{gap:14px}
   .videoTime{font-size:11px}
 }
+/* Touch screens: every control at least 24 px, checkboxes too. */
+@media (pointer:coarse){
+  .btn,.ddBtn,select,.num,.chip,.ovTab,td button,.sRow .x{min-height:32px;min-width:32px}
+  input[type=checkbox],.extra input[type=checkbox]{width:20px;height:20px;min-width:20px;flex:none}
+  input[type=range]{min-height:24px}
+  .closeBtn{width:44px;height:44px}
+  .iconBtn{width:44px;height:44px}
+}
+@media(max-width:650px){
+  /* Toolbar in one row that scrolls sideways instead of wrapping to 3 rows. */
+  .top{flex-wrap:nowrap}
+  .topActions{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .topActions::-webkit-scrollbar{display:none}
+  .topActions>*{flex:none}
+  .topActions #sessionTitle{width:120px!important}
+  /* The File menu would be cut off by the scrolling row, so it opens fixed (top set in script). */
+  .topActions .menuItems{position:fixed;right:12px;left:auto}
+}
 @media(max-width:560px){
   .ytBar{padding:8px;gap:6px;margin:6px 0}
   .ytBar b{font-size:12px;margin:0}
@@ -428,10 +467,10 @@ tr.starLap td:first-child{box-shadow:inset 3px 0 0 var(--star)}
 }
 </style>
 <script data-goatcounter="https://maxdax.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</head><body><div class="app">
-<div class="ver" id="ver">build 2026-11-25.5</div><nav class="navbar" aria-label="maxd.ax"><a class="brand" href="/">maxd.ax</a><span class="crumb" aria-hidden="true">/</span><h1 class="logo" tabindex="0" aria-label="Video Lap Tracking Lab"><span class="col" aria-hidden="true">V<span class="rest"><i>i</i><i>d</i><i>e</i><i>o</i></span></span><span class="dash" aria-hidden="true"></span><span class="col" aria-hidden="true">L<span class="rest"><i>a</i><i>p</i></span></span><span class="dash" aria-hidden="true"></span><span class="col" aria-hidden="true">T<span class="rest"><i>r</i><i>a</i><i>c</i><i>k</i><i>i</i><i>n</i><i>g</i></span></span><span class="dash" aria-hidden="true"></span><span class="col" aria-hidden="true">L<span class="rest"><i>a</i><i>b</i></span></span><span class="name" aria-hidden="true">Video Lap Tracking Lab</span></h1><span class="navSpacer"></span><a class="navLink" href="/tools/">Tools</a><a class="navLink" href="/docs/vltl/">Docs</a><a class="navLink" href="/results/">Race results</a><a class="navLink" href="/about/">About me</a><button id="themeBtn" class="iconBtn" type="button"></button></nav>
+</head><body><a class="skip" href="#main">Skip to the video</a><div class="app">
+<div class="ver" id="ver">build 2026-11-30.1</div><nav class="navbar" aria-label="maxd.ax"><a class="brand" href="/">maxd.ax</a><span class="crumb" aria-hidden="true">/</span><h1 class="logo" tabindex="0"><span class="srOnly">Video Lap Tracking Lab</span><span class="col" aria-hidden="true">V<span class="rest"><i>i</i><i>d</i><i>e</i><i>o</i></span></span><span class="dash" aria-hidden="true"></span><span class="col" aria-hidden="true">L<span class="rest"><i>a</i><i>p</i></span></span><span class="dash" aria-hidden="true"></span><span class="col" aria-hidden="true">T<span class="rest"><i>r</i><i>a</i><i>c</i><i>k</i><i>i</i><i>n</i><i>g</i></span></span><span class="dash" aria-hidden="true"></span><span class="col" aria-hidden="true">L<span class="rest"><i>a</i><i>b</i></span></span><span class="name" aria-hidden="true">Video Lap Tracking Lab</span></h1><span class="navSpacer"></span><a class="navLink" href="/tools/">Tools</a><a class="navLink" href="/docs/vltl/">Docs</a><a class="navLink" href="/results/">Race results</a><a class="navLink" href="/about/">About me</a><button id="themeBtn" class="iconBtn" type="button" aria-label="Switch between light and dark mode"></button></nav>
 <header class="top"><div class="topActions"><label class="fpsControl">Video FPS <select id="fpsPreset"><option>23.976</option><option>24</option><option>25</option><option>29.97</option><option>30</option><option>50</option><option selected>60</option><option>90</option><option>120</option><option>240</option><option value="custom">Custom</option></select></label><span class="sep"></span><span class="tipWrap" data-tip="DaVinci Resolve (free or Studio)&#10;1. Put your video on Video 1.&#10;2. Click here to copy the script.&#10;3. In Resolve press F6 (Workspace &gt; Console).&#10;4. Paste and press Enter.&#10;The timer title is added on Video 2, sized to your clip, with the font and layout set. The first run also adds the Text+ template to your Media Pool.&#10;Settings and guide: Timer overlay &gt; Resolve."><button id="resolveScriptBtn" class="btn primary" disabled><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.2" r="3.2" fill="#ee5a5a" fill-opacity=".9"/><circle cx="4.4" cy="10.4" r="3.2" fill="#4fc3f7" fill-opacity=".9"/><circle cx="11.6" cy="10.4" r="3.2" fill="#66d17a" fill-opacity=".9"/></svg>Copy Resolve script</button></span><input id="sessionTitle" class="num" style="width:150px" placeholder="Session title" maxlength="60" title="Used in the names of exported and saved files" aria-label="Session title"><div class="menu"><button id="exportMenuBtn" class="btn" aria-haspopup="true" aria-expanded="false">File ▾</button><div id="exportMenu" class="menuItems" hidden><div class="menuLabel">Export this video</div><button id="csvBtn" class="btn">CSV</button><div class="menuLabel">Export all videos</div><button id="allCsvBtn" class="btn allExp" disabled>CSV</button><div class="menuLabel">Save and restore</div><button id="saveLaps" class="btn allExp" disabled title="Save the laps of every video in the list">Save laps (JSON)</button><button id="loadLaps" class="btn" title="Restore laps saved earlier (matched by file name and size)">Load laps (JSON)…</button><input id="lapsInput" type="file" accept=".json,application/json" hidden><div class="menuLabel">Settings</div><button id="exportSettings" class="btn" title="Save your keys and Resolve settings to a file">Export settings (JSON)</button><button id="importSettings" class="btn" title="Load keys and Resolve settings from a file">Import settings…</button><input id="settingsInput" type="file" accept=".json,application/json" hidden></div></div><span class="sep"></span><button id="undoBtn" class="btn" disabled title="Undo last lap change (Ctrl+Z)">Undo</button><button id="reset" class="btn danger" title="Erase all lap marks from the video that is open now. Laps on your other videos are not touched (R)">Reset this video's laps</button><button id="statsBtn" class="btn" title="Overall stats, box plots and lap-by-lap lines for all videos">Stats</button><button id="settingsBtn" class="btn">Keys</button></div></header>
-<div class="layout"><main class="left"><div class="videoWrap"><video id="video" playsinline></video><div id="ytPlayer" class="embedPlayer" hidden></div><iframe id="drivePlayer" class="embedPlayer" hidden allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" title="Google Drive video preview"></iframe><div class="videoTime" id="videoTime">00:00.000</div><div id="vGrip" class="vGrip" title="Drag to make the video smaller or larger (double-click to fit the screen)"></div></div>
+<div class="layout"><main class="left" id="main" tabindex="-1"><div class="videoWrap"><video id="video" playsinline></video><div id="ytPlayer" class="embedPlayer" hidden></div><iframe id="drivePlayer" class="embedPlayer" hidden allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin" title="Google Drive video preview"></iframe><div class="videoTime" id="videoTime">00:00.000</div><div id="vGrip" class="vGrip" title="Drag to make the video smaller or larger (double-click to fit the screen)"></div></div>
 <div class="source"><div id="dropZone" class="drop"><input id="fileInput" type="file" accept="video/*,.ts,.m2ts" multiple hidden><div><strong>Drop videos here or click to browse</strong><small id="fileStatus">MP4, WebM, MOV, MPEG-TS · No video loaded</small></div></div>
 <div class="webInput"><input id="webUrl" type="url" placeholder="Paste direct video, YouTube or Google Drive link" aria-label="Video URL"><button id="loadUrl" class="btn">Load URL</button></div></div><div id="ytBar" class="ytBar" hidden><b>FPS</b><span id="ytChips"></span><button type="button" id="ytStats" class="ytStats">Check on YouTube</button><details class="ytHint"><summary>Not sure of the FPS?</summary>Click <em>Check on YouTube</em>, right-click the video there and choose <em>Stats for nerds</em>. The number after the @ in <em>Optimal Res</em> is the FPS (1920x1080@60 = 60). Then click it here.</details></div><p id="webNotice" class="webNotice">Direct video: full controls · YouTube: approximate frame steps · Drive: preview only</p>
 <div class="panel timelineCard"><div class="timeLabels"><span id="timeDisplay">00:00:00:00</span><span id="frameDisplay">Frame 0</span><span id="durationDisplay">00:00:00:00</span></div><div class="timelineWrap"><input id="timeline" aria-label="Video position" type="range" min="0" max="1000000" step="any" value="0"><div id="markers" style="position:absolute;inset:0;pointer-events:none"></div></div></div>
@@ -693,7 +732,7 @@ const fontSel=$('#fontInput');
 OWN.forEach(f=>{if(ownState[f]!=='yes'&&window.FontFace)Promise.any([f,f+' Regular',f.replace(/ /g,'')+'-Regular'].map(n=>new FontFace('vltlprobe','local("'+n+'")').load())).then(()=>{ownState[f]='yes';fontNote()}).catch(()=>{})});
 function fontOptions(names,keep){const list=[...new Set(names.concat(keep?[keep]:[]))];fontSel.innerHTML=list.map(n=>{const o=document.createElement('option');o.value=o.textContent=n;return o.outerHTML}).join('')+'<option value="__other">Other...</option>';if(keep)fontSel.value=keep}
 function setFontValue(f){if(![...fontSel.options].some(o=>o.value===f))fontOptions([...fontSel.options].map(o=>o.value).filter(v=>v!=='__other'),f);fontSel.value=f}
-function fontNote(){const f=fontSel.value,st=ownState[f],a=`<a href="${OWN_LINK[f]}" style="color:var(--accent)">`;$('#fontNote').innerHTML=!OWN.includes(f)?'':st==='yes'?f+' is installed.':st==='no'?f+' is not installed on this computer. '+a+'Get the font</a>, or pick another font.':'Could not check whether '+f+' is installed (browsers can hide fonts). Press Load my fonts to check, or '+a+'get the font</a>.'}
+function fontNote(){const f=fontSel.value,st=ownState[f],el=$('#fontNote');el.textContent='';if(!OWN.includes(f))return;const link=t=>{const a=document.createElement('a');a.href=OWN_LINK[f];a.style.color='var(--accent)';a.textContent=t;return a};if(st==='yes')el.append(f+' is installed.');else if(st==='no')el.append(f+' is not installed on this computer. ',link('Get the font'),', or pick another font.');else el.append('Could not check whether '+f+' is installed (browsers can hide fonts). Press Load my fonts to check, or ',link('get the font'),'.')}
 let lastFont=store.get('fpvLapFont')||HDZ;
 fontOptions(OWN.concat(commonFonts),lastFont);fontNote();
 fontSel.addEventListener('change',async()=>{let f=fontSel.value;if(f==='__other'){f=(await uiPrompt('Font name, exactly as Resolve lists it:')||'').trim();if(!f){fontSel.value=lastFont;return}setFontValue(f)}lastFont=f;store.set('fpvLapFont',f);$('#dashRatio').value=OWN.includes(f)?'1':'1.5';store.set('fpvLapDashRatio',$('#dashRatio').value);fontNote()});
@@ -1075,7 +1114,7 @@ function addFiles(list){const files=[...list].filter(f=>f&&(f.type.startsWith('v
 $('#sessionRows').onclick=e=>{const r=e.target.closest('[data-i]');if(!r)return;if(e.target.closest('.x'))removeEntry(+r.dataset.i);else openEntry(+r.dataset.i)};$('#prevVid').onclick=()=>stepVid(-1);$('#nextVid').onclick=()=>stepVid(1);
 // Export dropdown + all-videos exports.
 function closeExportMenu(){$('#exportMenu').hidden=true;$('#exportMenuBtn').setAttribute('aria-expanded','false')}
-$('#exportMenuBtn').onclick=()=>{const m=$('#exportMenu');m.hidden=!m.hidden;$('#exportMenuBtn').setAttribute('aria-expanded',String(!m.hidden))};
+$('#exportMenuBtn').onclick=()=>{const m=$('#exportMenu');m.hidden=!m.hidden;if(!m.hidden&&matchMedia('(max-width:650px)').matches)m.style.top=($('#exportMenuBtn').getBoundingClientRect().bottom+6)+'px';else m.style.top='';$('#exportMenuBtn').setAttribute('aria-expanded',String(!m.hidden))};
 $('#exportMenu').addEventListener('click',e=>{const b=e.target.closest('.btn');if(b&&!b.disabled)setTimeout(closeExportMenu,/^copy/.test(b.id)?700:0)});
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeExportMenu();if(!e.target.closest('.zoomMenu'))$('#zoomPop').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeExportMenu();$('#zoomPop').hidden=true;$('#statsModal').classList.add('hidden');$('#resolveModal').classList.add('hidden')}});

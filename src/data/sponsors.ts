@@ -8,13 +8,16 @@ export type Sponsor = {
   logo?: string;
   logoDark?: string;
   invertInDark?: boolean;
+  /** Logo size in px at the strip's 72 px height (keeps the layout still while logos load). */
+  width?: number;
+  height?: number;
 };
 
 export const sponsors: Sponsor[] = [
-  {name: 'Tattu', url: 'https://gensace.de/', logo: '/img/sponsors/tattu.svg', invertInDark: true},
-  {name: 'Gemfan', url: 'https://www.gemfanhobby.com/', logo: '/img/sponsors/gemfan.svg', logoDark: '/img/sponsors/gemfan-dark.svg'},
-  {name: 'T-Hobby', url: 'https://www.t-hobby.com/', logo: '/img/sponsors/t-hobby.svg', invertInDark: true},
-  {name: 'Superbrezn', url: 'https://www.instagram.com/superbrezn/', logo: '/img/sponsors/superbrezn.svg'},
-  {name: 'Sticky Fingers', logo: '/img/sponsors/sticky-fingers.svg'},
-  {name: 'Rotormaniacs', url: 'https://www.instagram.com/rotormaniacs/', logo: '/img/sponsors/rotormaniacs.webp'},
+  {name: 'Tattu', url: 'https://gensace.de/', logo: '/img/sponsors/tattu.svg', invertInDark: true, width: 225, height: 72},
+  {name: 'Gemfan', url: 'https://www.gemfanhobby.com/', logo: '/img/sponsors/gemfan.svg', logoDark: '/img/sponsors/gemfan-dark.svg', width: 329, height: 72},
+  {name: 'T-Hobby', url: 'https://www.t-hobby.com/', logo: '/img/sponsors/t-hobby.svg', invertInDark: true, width: 505, height: 72},
+  {name: 'Superbrezn', url: 'https://www.instagram.com/superbrezn/', logo: '/img/sponsors/superbrezn.svg', width: 95, height: 72},
+  {name: 'Sticky Fingers', logo: '/img/sponsors/sticky-fingers.svg', width: 293, height: 72},
+  {name: 'Rotormaniacs', url: 'https://www.instagram.com/rotormaniacs/', logo: '/img/sponsors/rotormaniacs.webp', width: 185, height: 72},
 ];
