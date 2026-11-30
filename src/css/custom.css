@@ -612,53 +612,7 @@ a.site-card:hover,
   line-height: 24px;
 }
 
-/* ---- Page transitions (src/pageTransitions.ts and cross-page via CSS) ---- */
-@view-transition {
-  navigation: auto;
-}
-.navbar {
-  view-transition-name: site-navbar;
-}
-::view-transition-old(root) {
-  animation: vt-out 0.2s ease both;
-}
-::view-transition-new(root) {
-  animation: vt-wipe 0.32s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-/* A red band rides on the edge of the wipe. */
-::view-transition-group(root) {
-  background: linear-gradient(100deg, transparent 0 46%, var(--ifm-color-primary) 46% 54%, transparent 54%) no-repeat;
-  background-size: 200% 100%;
-  animation: vt-band 0.32s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-@keyframes vt-out {
-  to {
-    opacity: 0;
-    transform: translateX(-24px);
-  }
-}
-@keyframes vt-wipe {
-  from {
-    clip-path: polygon(0 0, 0 0, -12% 100%, -12% 100%);
-  }
-  to {
-    clip-path: polygon(0 0, 112% 0, 100% 100%, 0 100%);
-  }
-}
-@keyframes vt-band {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: 0 0;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
   .button--primary,
   .site-card,
   .pagination-nav__link {
