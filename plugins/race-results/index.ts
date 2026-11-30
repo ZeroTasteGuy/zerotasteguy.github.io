@@ -188,7 +188,9 @@ export default function raceResultsPlugin(context: LoadContext): Plugin {
             b.date.localeCompare(a.date) ||
             (a.position ?? Infinity) - (b.position ?? Infinity),
         );
-      actions.setGlobalData({highlights});
+      // All-time totals for the timing strip under the homepage wordmark.
+      const totals = summarize(content.results, 'all');
+      actions.setGlobalData({highlights, totals});
       actions.addRoute({
         path: `${base}results/`,
         component: '@site/src/components/results/ResultsPage.tsx',

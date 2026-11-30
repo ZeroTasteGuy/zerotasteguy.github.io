@@ -33,6 +33,7 @@
   /* Glass panels (Betaflight-style): see-through, blurred, rounded. */
   --glass-bg: rgba(255, 255, 255, 0.62);
   --glass-bg-hover: rgba(255, 255, 255, 0.85);
+  --nav-bg: rgba(255, 255, 255, 0.94);
   --glass-item: rgba(115, 115, 115, 0.08);
   --glass-item-hover: rgba(115, 115, 115, 0.16);
   --glass-border: rgba(0, 0, 0, 0.06);
@@ -71,6 +72,7 @@
 
   --glass-bg: rgba(115, 115, 115, 0.1);
   --glass-bg-hover: rgba(115, 115, 115, 0.18);
+  --nav-bg: rgba(30, 30, 34, 0.94);
   --glass-item: rgba(115, 115, 115, 0.1);
   --glass-item-hover: rgba(115, 115, 115, 0.2);
   --glass-border: rgba(255, 255, 255, 0.04);
@@ -104,15 +106,20 @@ body {
 }
 
 /* ---- Floating pill navbar ---- */
+/* Anchors and skip-link targets land below the floating navbar. */
+html {
+  scroll-padding-top: calc(var(--ifm-navbar-height) + 0.75rem);
+}
 .navbar {
-  background: transparent;
+  /* The page colour fades in behind the pill, so text never runs under it. */
+  background: linear-gradient(var(--ifm-background-color) 55%, transparent);
   border: 0;
   box-shadow: none;
   padding: 12px 16px;
   height: var(--ifm-navbar-height);
 }
 .navbar__inner {
-  background: var(--glass-bg);
+  background: var(--nav-bg);
   border: 1px solid var(--glass-border);
   border-radius: 9999px;
   box-shadow: var(--glass-shadow);
@@ -270,9 +277,31 @@ a.site-card:hover {
   text-decoration: none;
 }
 .section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
   color: var(--ifm-color-primary);
   font-size: 1.6rem;
   margin: 0 0 1rem;
+}
+/* Section marker: a small race gate (the 404's outlined 0) and a racing line after the title. */
+.section-title::before {
+  content: '';
+  flex: none;
+  width: 0.62em;
+  height: 0.82em;
+  border: 0.15em solid currentColor;
+  border-radius: 0.32em;
+  transform: skewX(-12deg);
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  min-width: 2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, currentColor, transparent 70%);
+  opacity: 0.35;
 }
 .glass-page {
   padding: 1.5rem 2rem;
@@ -515,6 +544,47 @@ a.site-card:hover,
   box-shadow: 0 24px 30px -10px rgba(0, 0, 0, 0.18), 0 0 0 1px color-mix(in srgb, var(--ifm-color-primary) 25%, transparent);
 }
 
+/* Hamburger and colour-mode button: a round pill fills in on hover. */
+.navbar__toggle,
+.navbar [class*='toggleButton'] {
+  border-radius: 9999px;
+  transition: background 0.18s, color 0.18s, transform 0.18s;
+}
+.navbar__toggle:hover,
+.navbar__toggle:focus-visible,
+.navbar [class*='toggleButton']:hover {
+  background: var(--accent-tint);
+  color: var(--ifm-color-primary);
+}
+/* Wordmark: the same underline as the nav links, and the dot turns red. */
+.navbar__brand {
+  position: relative;
+}
+.navbar__brand::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ifm-color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease;
+}
+.navbar__brand:hover::after,
+.navbar__brand:focus-visible::after {
+  transform: scaleX(1);
+}
+.navbar__brand:hover .navbar__title {
+  color: var(--ifm-color-primary);
+}
+/* Heading anchors (#): visible when the heading is hovered or the anchor is focused. */
+.hash-link:focus-visible {
+  opacity: 1;
+}
+
 /* Bigger close button in the mobile menu (was 21 px). */
 .navbar-sidebar__close {
   width: 44px;
@@ -550,16 +620,16 @@ a.site-card:hover,
   view-transition-name: site-navbar;
 }
 ::view-transition-old(root) {
-  animation: vt-out 0.28s ease both;
+  animation: vt-out 0.2s ease both;
 }
 ::view-transition-new(root) {
-  animation: vt-wipe 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: vt-wipe 0.32s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 /* A red band rides on the edge of the wipe. */
 ::view-transition-group(root) {
   background: linear-gradient(100deg, transparent 0 46%, var(--ifm-color-primary) 46% 54%, transparent 54%) no-repeat;
   background-size: 200% 100%;
-  animation: vt-band 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: vt-band 0.32s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 @keyframes vt-out {
   to {

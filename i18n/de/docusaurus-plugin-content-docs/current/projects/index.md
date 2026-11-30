@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: "Projekte"
-description: "Dokumentation meiner FPV-Event- und Technikprojekte: Race Gates für die MultiGP European Championship 2026, Rennleitung und Zeitnahme sowie crashsichere Race Gates für den Verein."
+description: "Meine FPV-Event- und Technikprojekte: Race Gates für die MultiGP European Championship 2026, Rennleitung und Zeitnahme sowie Vereins-Gates."
 translated_from: en
 ---
 

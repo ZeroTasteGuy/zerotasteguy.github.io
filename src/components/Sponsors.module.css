@@ -49,9 +49,12 @@
   width: max-content;
   animation: sponsors-scroll 36s linear infinite;
 }
-.viewport:hover .track,
-.viewport:focus-within .track {
+.viewport:hover .track {
   animation-play-state: paused;
+}
+/* Keyboard focus: stop the strip at its start, so the browser can scroll the focused logo into view. */
+.viewport:focus-within .track {
+  animation: none;
 }
 @keyframes sponsors-scroll {
   from {
