@@ -875,5 +875,29 @@
   },
   "imd.prio.reset": {
     "message": "Zurücksetzen"
+  },
+  "notFound.title": {
+    "message": "Ins Gate gekracht"
+  },
+  "notFound.text": {
+    "message": "Diese Seite gibt es nicht (mehr). Vielleicht ist der Link veraltet oder die Adresse hat einen Tippfehler. Such dir eine Linie zurück auf die Strecke:"
+  },
+  "notFound.home": {
+    "message": "Startseite"
+  },
+  "notFound.tools": {
+    "message": "Tools"
+  },
+  "notFound.docs": {
+    "message": "Anleitungen"
+  },
+  "notFound.results": {
+    "message": "Rennergebnisse"
+  },
+  "home.sponsors.play": {
+    "message": "Sponsorenleiste abspielen"
+  },
+  "home.sponsors.pause": {
+    "message": "Sponsorenleiste anhalten"
   }
 }

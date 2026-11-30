@@ -31,7 +31,7 @@ const config: Config = {
       'data-goatcounter': 'https://maxdax.goatcounter.com/count',
     },
   ],
-  clientModules: ['./src/goatcounter.ts'],
+  clientModules: ['./src/goatcounter.ts', './src/pageTransitions.ts'],
 
   // Shown at the bottom of tools so you can tell which version is live.
   customFields: {
@@ -81,6 +81,8 @@ const config: Config = {
   ],
 
   themeConfig: {
+    // Link preview (og:image / twitter:image) for every page. 1200x630, made by scripts/og-images.mjs.
+    image: 'img/og/default.png',
     colorMode: {
       defaultMode: 'light',
       respectPrefersColorScheme: false,

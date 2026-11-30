@@ -3,15 +3,19 @@ import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import Translate, {translate} from '@docusaurus/Translate';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import styles from './tools.module.css';
 
 // Add new tools here. They also need an entry in the "Tools" dropdown
 // in docusaurus.config.ts. The German text goes in i18n/de/code.json.
+// Preview: a 960x600 screenshot as WebP in static/img/tools/.
 function useTools() {
   return [
     {
       name: 'Video Lap Tracking Lab',
       to: 'pathname:///vltl/',
       docs: '/docs/vltl/',
+      preview: '/img/tools/vltl.webp',
       text: translate({
         id: 'tools.vltl.text',
         message:
@@ -22,6 +26,7 @@ function useTools() {
       name: 'IMD Channel Calculator',
       to: '/tools/imd/',
       docs: '/docs/imd/',
+      preview: '/img/tools/imd.webp',
       text: translate({
         id: 'tools.imd.text',
         message:
@@ -29,6 +34,34 @@ function useTools() {
       }),
     },
   ];
+}
+
+type Tool = ReturnType<typeof useTools>[number];
+
+function ToolCard({t}: {t: Tool}): ReactNode {
+  const preview = useBaseUrl(t.preview);
+  return (
+    <article className={`site-card ${styles.card}`}>
+      {/* The whole preview opens the tool; the buttons below stay the keyboard path. */}
+      <Link className={styles.preview} to={t.to} target="_self" tabIndex={-1} aria-hidden="true">
+        <img src={preview} alt="" width={960} height={600} loading="lazy" decoding="async" />
+      </Link>
+      <div className={styles.body}>
+        <Heading as="h2" className={styles.name}>
+          {t.name}
+        </Heading>
+        <p className="margin-bottom--md">{t.text}</p>
+        <div className={styles.actions}>
+          <Link className="button button--primary" to={t.to} target="_self">
+            <Translate id="tools.open">Open</Translate>
+          </Link>
+          <Link className="button button--secondary button--outline" to={t.docs}>
+            <Translate id="tools.docs">Docs</Translate>
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
 }
 
 export default function Tools(): ReactNode {
@@ -44,20 +77,9 @@ export default function Tools(): ReactNode {
         <p className="site-muted">
           <Translate id="tools.intro">Free tools that run in your browser, made for FPV drone pilots.</Translate>
         </p>
-        <div className="row">
+        <div className={styles.grid}>
           {tools.map(t => (
-            <div key={t.name} className="col col--6 margin-bottom--md">
-              <div className="site-card">
-                <Heading as="h3">{t.name}</Heading>
-                <p className="margin-bottom--md">{t.text}</p>
-                <Link className="button button--primary button--sm margin-right--sm" to={t.to} target="_self">
-                  <Translate id="tools.open">Open</Translate>
-                </Link>
-                <Link className="button button--secondary button--outline button--sm" to={t.docs}>
-                  <Translate id="tools.docs">Docs</Translate>
-                </Link>
-              </div>
-            </div>
+            <ToolCard key={t.name} t={t} />
           ))}
         </div>
       </main>
