@@ -41,7 +41,17 @@
   },
   "src/pages/about.mdx": {
     "source": "en",
-    "en": "79d1282f41c20322",
-    "de": "92a4c4b43be8b5ed"
+    "en": "22811b041184b18a",
+    "de": "b7d19788cdd3cf41"
+  },
+  "src/pages/impressum.mdx": {
+    "source": "en",
+    "en": "c7d30b116c137c2a",
+    "de": "ee197d474fbb1fc9"
+  },
+  "src/pages/privacy.mdx": {
+    "source": "en",
+    "en": "69ea6a2201aec84f",
+    "de": "930e1ec2174690fd"
   }
 }

@@ -135,6 +135,14 @@ const config: Config = {
             },
           ],
         },
+        {
+          title: 'Legal',
+          items: [
+            {label: 'Impressum', to: '/impressum/'},
+            {label: 'Privacy', to: '/privacy/'},
+            {html: '<a class="footer__link-item" href="mailto:contact@maxd.ax">contact@maxd.ax</a>'},
+          ],
+        },
       ],
       copyright: `© ${new Date().getFullYear()} maxd.ax`,
     },
