@@ -24,6 +24,7 @@ const BLOCK_COLOR: Record<number, number> = {
   2218: 0x26262b, 2219: 0xf2f2f2, 2220: 0xd8363b, 2221: 0xff8c1a, 2222: 0xffd600, 2223: 0x2e9e44, 2224: 0x00bcd4,
   2225: 0x1e4fd8, 2226: 0x8e44d8, 2227: 0xff4fa3, 2228: 0xff5577, 2229: 0x5fb8ff, 2230: 0x1b6b2c,
 };
+const MOBILE = '(max-width: 600px)';
 export const LEGEND = {checkpoint: '#22c3a6', start: '#ffc93c', grid: '#ff7a1a', line: '#4d8dff'};
 
 export default function Preview({
@@ -42,6 +43,11 @@ export default function Preview({
   const fitted = useRef('');
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  // the legend is always open on wide screens; on phones it starts collapsed
+  const [legendOpen, setLegendOpen] = useState(true);
+  useEffect(() => {
+    if (window.matchMedia(MOBILE).matches) setLegendOpen(false);
+  }, []);
   const {colorMode} = useColorMode();
 
   // set up three.js once
@@ -131,13 +137,16 @@ export default function Preview({
         <div className={styles.viewEmpty}>{translate({id: 'e2t.preview.failed', message: 'The 3D preview needs WebGL, which this browser does not offer. The download works anyway.'})}</div>
       )}
       {track && (
-        <ul className={styles.legend} aria-hidden="true">
-          <li style={{['--c' as string]: LEGEND.checkpoint}}>{translate({id: 'e2t.legend.cp', message: 'Checkpoint'})}</li>
-          <li style={{['--c' as string]: LEGEND.start}}>{translate({id: 'e2t.legend.start', message: 'Start / finish'})}</li>
-          <li style={{['--c' as string]: LEGEND.grid}}>{translate({id: 'e2t.legend.grid', message: 'Start grid'})}</li>
-          <li style={{['--c' as string]: LEGEND.line}}>{translate({id: 'e2t.legend.line', message: 'Race line'})}</li>
-          {stadium && <li className={styles.legendDash}>{translate({id: 'e2t.legend.width', message: 'Pitch ±40 m'})}</li>}
-        </ul>
+        <details className={styles.legend} open={legendOpen} onToggle={e => setLegendOpen(e.currentTarget.open)}>
+          <summary className={styles.legendToggle}>{translate({id: 'e2t.legend.toggle', message: 'Legend'})}</summary>
+          <ul className={styles.legendList}>
+            <li style={{['--c' as string]: LEGEND.checkpoint}}>{translate({id: 'e2t.legend.cp', message: 'Checkpoint'})}</li>
+            <li style={{['--c' as string]: LEGEND.start}}>{translate({id: 'e2t.legend.start', message: 'Start / finish'})}</li>
+            <li style={{['--c' as string]: LEGEND.grid}}>{translate({id: 'e2t.legend.grid', message: 'Start grid'})}</li>
+            <li style={{['--c' as string]: LEGEND.line}}>{translate({id: 'e2t.legend.line', message: 'Race line'})}</li>
+            {stadium && <li className={styles.legendDash}>{translate({id: 'e2t.legend.width', message: 'Pitch ±40 m'})}</li>}
+          </ul>
+        </details>
       )}
       {track && (
         <p className={styles.viewHint}>{translate({id: 'e2t.preview.hint', message: 'Drag to orbit · right-drag to pan · scroll to zoom'})}</p>

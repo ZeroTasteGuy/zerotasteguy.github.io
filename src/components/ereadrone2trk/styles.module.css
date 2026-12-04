@@ -390,6 +390,14 @@ select.input {
   backdrop-filter: var(--glass-blur);
   pointer-events: none;
 }
+.legendList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.legendToggle {
+  display: none;
+}
 .legend li::before {
   content: '';
   display: inline-block;
@@ -607,6 +615,16 @@ select.input {
     padding: 0.3rem 0.5rem;
     top: 6px;
     right: 6px;
+    pointer-events: auto;
+  }
+  .legendToggle {
+    display: list-item;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.1rem 0;
+  }
+  .legend[open] .legendToggle {
+    margin-bottom: 0.15rem;
   }
   .stats div {
     align-items: flex-start;

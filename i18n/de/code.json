@@ -1196,5 +1196,8 @@
   },
   "tools.e2t.text": {
     "message": "Wandle einen EreaDrone-Track in eine VelociDrone-.trk mit Checkpoints, Gate-Rahmen, Plattformen und Bodenmarkierungen um und trainiere ihn in VelociDrone."
+  },
+  "e2t.legend.toggle": {
+    "message": "Legende"
   }
 }
