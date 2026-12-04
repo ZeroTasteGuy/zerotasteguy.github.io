@@ -30,9 +30,5 @@
   "item.label.IMD Channel Calculator": {
     "message": "IMD-Kanalrechner",
     "description": "Navbar item with label IMD Channel Calculator"
-  },
-  "item.label.EreaDrone → VelociDrone": {
-    "message": "EreaDrone → VelociDrone",
-    "description": "Navbar item with label EreaDrone → VelociDrone"
   }
 }
