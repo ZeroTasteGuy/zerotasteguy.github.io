@@ -33,17 +33,6 @@ function useTools() {
           'See where the interference (IMD) of your 5.8 GHz channels lands, and find the cleanest channels for 2 to 8 pilots. Raceband, HDZero, Walksnail and DJI.',
       }),
     },
-    {
-      name: 'EreaDrone → VelociDrone',
-      to: '/tools/ereadrone2trk/',
-      docs: '/docs/ereadrone2trk/',
-      preview: '/img/tools/ereadrone2trk.webp',
-      text: translate({
-        id: 'tools.e2t.text',
-        message:
-          'Turn an EreaDrone track into a VelociDrone .trk with checkpoints, gate frames, venue platforms and floor markings, and train it in VelociDrone.',
-      }),
-    },
   ];
 }
 
@@ -87,7 +76,7 @@ export default function Tools(): ReactNode {
   return (
     <Layout
       title={translate({id: 'tools.title', message: 'Tools'})}
-      description={translate({id: 'tools.description', message: 'Free browser tools for FPV drone pilots: frame-accurate lap timing from video, an IMD channel calculator for 5.8 GHz and an EreaDrone to VelociDrone track converter.'})}>
+      description={translate({id: 'tools.description', message: 'Free browser tools for FPV drone pilots: frame-accurate lap timing from video and an IMD channel calculator for 5.8 GHz.'})}>
       <main className="container margin-vert--xl">
         <Heading as="h1" className="section-title">
           <Translate id="tools.title">Tools</Translate>

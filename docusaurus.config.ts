@@ -99,7 +99,6 @@ const config: Config = {
             {label: 'All tools', to: '/tools/'},
             {label: 'Video Lap Tracking Lab', href: 'pathname:///vltl/', target: '_self'},
             {label: 'IMD Channel Calculator', to: '/tools/imd/'},
-            {label: 'EreaDrone → VelociDrone', to: '/tools/ereadrone2trk/'},
           ],
         },
         {
