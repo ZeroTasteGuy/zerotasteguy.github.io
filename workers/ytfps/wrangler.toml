@@ -1,0 +1,7 @@
+name = "vltl-ytfps"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+# Keep the free plan's limits: no logs are stored.
+[observability]
+enabled = false
