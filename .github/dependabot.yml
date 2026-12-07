@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # The YouTube FPS Worker. YouTube.js follows YouTube's changes; merging these
+  # PRs redeploys the Worker through Cloudflare's GitHub connection.
+  - package-ecosystem: npm
+    directory: /workers/ytfps
+    schedule:
+      interval: weekly
+    groups:
+      worker:
+        patterns: ["*"]

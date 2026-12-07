@@ -39,6 +39,8 @@ The site keeps a few settings in your browser's local storage (localStorage), su
 
 **YouTube and Google Drive:** only when you paste and load a YouTube or Google Drive link in VLTL is Google's player embedded. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google then receives at least your IP address and the video address, and may use cookies or similar technologies. Data may be transferred to the USA; Google is certified under the EU-US Data Privacy Framework. Nothing connects to Google before you load such a link. The legal basis is your consent, given by loading the link (Art. 6(1)(a) GDPR, § 25(1) TDDDG). More: [Google privacy policy](https://policies.google.com/privacy).
 
+**FPS lookup for YouTube videos:** when you load a YouTube link, VLTL also asks a small service of mine on Cloudflare Workers for the video's frame rate. It receives the video ID and, as with any web request, your IP address. It looks the video up at YouTube from Cloudflare's servers (so YouTube sees Cloudflare, not you), keeps the answer (video ID and frame rate) in Cloudflare's cache for a day, and stores no logs. The provider is Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA; Cloudflare is certified under the EU-US Data Privacy Framework. The legal basis is Art. 6(1)(f) GDPR; the legitimate interest is setting the correct frame rate for lap timing without you having to look it up. More: [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/).
+
 **Direct video links:** if you load a direct link to a video file, your browser fetches it from that server, which receives your IP address. Its operator is responsible for that processing.
 
 ## 7. Links to other websites

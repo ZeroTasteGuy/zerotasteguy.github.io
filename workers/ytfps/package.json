@@ -1,0 +1,17 @@
+{
+  "name": "vltl-ytfps",
+  "private": true,
+  "description": "Cloudflare Worker that tells VLTL a YouTube video's frame rate",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "poc": "node poc.mjs"
+  },
+  "dependencies": {
+    "youtubei.js": "^18.3.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  }
+}
