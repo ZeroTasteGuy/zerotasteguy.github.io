@@ -24,8 +24,8 @@ Dieser Schritt kommt zuerst, damit die Schriftart später in der Liste von Resol
 </div>
 
 <p>
-  <a className="button button--primary margin-right--sm" href="pathname:///vltl/resolve/HDZeroOSD.ttf" download>↓ HDZeroOSD.ttf herunterladen</a>
-  <a className="button button--secondary button--outline" href="pathname:///vltl/resolve/HDZeroOSD-LICENSE.txt">Lizenz (MIT)</a>
+  <a className="button button--primary margin-right--sm" href="/vltl/resolve/HDZeroOSD.ttf" download>↓ HDZeroOSD.ttf herunterladen</a>
+  <a className="button button--secondary button--outline" href="/vltl/resolve/HDZeroOSD-LICENSE.txt">Lizenz (MIT)</a>
 </p>
 
 ### Installieren
@@ -52,8 +52,8 @@ Dasselbe Prinzip für analoges Material: die Standard-Analog-OSD-Schriftart von 
 </div>
 
 <p>
-  <a className="button button--primary margin-right--sm" href="pathname:///vltl/resolve/BetaflightOSD.ttf" download>↓ BetaflightOSD.ttf herunterladen</a>
-  <a className="button button--secondary button--outline" href="pathname:///vltl/resolve/BetaflightOSD-LICENSE.txt">Lizenz (GPL-3.0)</a>
+  <a className="button button--primary margin-right--sm" href="/vltl/resolve/BetaflightOSD.ttf" download>↓ BetaflightOSD.ttf herunterladen</a>
+  <a className="button button--secondary button--outline" href="/vltl/resolve/BetaflightOSD-LICENSE.txt">Lizenz (GPL-3.0)</a>
 </p>
 
 <small className="site-muted">Konvertiert aus `default.mcm` aus [betaflight/betaflight-configurator](https://github.com/betaflight/betaflight-configurator) (GPL-3.0). Großbuchstaben, Ziffern und die üblichen Satzzeichen; keine Sonderzeichen. Inoffiziell, nicht von Betaflight erstellt oder empfohlen.</small>
@@ -199,7 +199,7 @@ Wird nach dem Skript das Video oder der Timer einzeln (nicht verknüpft) getrimm
 
 - **Die Konsole zeigt einen Fehler oder es passiert nichts:** Erst Projekt und Timeline öffnen, dann erneut einfügen. Prüfen, ob wirklich das ganze Skript kopiert wurde.
 - **„Could not tell which clip on Video 1 is your video“:** Das Video muss auf Video 1 liegen. Den Abspielkopf darauf setzen und das Skript erneut ausführen. Es hilft außerdem, wenn das Video im Lap Timer denselben Dateinamen hat wie der Clip in Resolve.
-- **„Could not add the template“:** Die Vorlage einmal von Hand anlegen. Auf der Seite **Edit** **Effects → Titles** öffnen, **Text+** in den Media Pool ziehen, in `VLTL_TextPlus` umbenennen und das Skript erneut ausführen.
+- **„Could not add the Text+ template“:** Die Vorlage einmal pro Projekt von Hand anlegen. [VLTL-TextPlus.drb](pathname:///vltl/resolve/VLTL-TextPlus.drb) herunterladen, dann im Media Pool auf eine freie Stelle rechtsklicken → **Import Bin…** und die Datei wählen. Oder auf der Seite **Edit** **Effects → Titles** öffnen, **Text+** in den Media Pool ziehen und in `VLTL_TextPlus` umbenennen. Danach das Skript erneut ausführen. Klappt es weiterhin nicht, die Zeilen mit `VLTL:` aus der Konsole an Max schicken.
 - **Die Schriftart sieht falsch aus oder fehlt:** Sie muss auf dem Rechner installiert sein, auf dem Resolve läuft. HDZero OSD wie in Schritt 1 installieren und Resolve neu starten, denn Resolve liest die Schriftartenliste nur beim Start ein. Bei einem eingetippten Schriftnamen die Schreibweise prüfen.
 - **Zweimal ausgeführt, jetzt gibt es zwei Timer:** Jeder Durchlauf legt einen neuen Titel auf Video 2 an. Den überzähligen löschen.
 - **Die Timer starten im falschen Moment:** Die Markierungen stammen aus dem Video, das im Lap Timer geladen ist. Prüfen, ob es dieselbe Datei wie in Resolve ist, die Rundenmarkierungen kontrollieren, dann das Skript neu kopieren und ausführen (vorher den alten Timer löschen).
