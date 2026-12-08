@@ -23,8 +23,8 @@ Do this first, so the font is in Resolve's list later. The goggle OSD is drawn f
 </div>
 
 <p>
-  <a className="button button--primary margin-right--sm" href="pathname:///vltl/resolve/HDZeroOSD.ttf" download>↓ Download HDZeroOSD.ttf</a>
-  <a className="button button--secondary button--outline" href="pathname:///vltl/resolve/HDZeroOSD-LICENSE.txt">License (MIT)</a>
+  <a className="button button--primary margin-right--sm" href="/vltl/resolve/HDZeroOSD.ttf" download>↓ Download HDZeroOSD.ttf</a>
+  <a className="button button--secondary button--outline" href="/vltl/resolve/HDZeroOSD-LICENSE.txt">License (MIT)</a>
 </p>
 
 ### Install
@@ -51,8 +51,8 @@ The same idea for analog footage: Betaflight's default analog OSD font (MAX7456)
 </div>
 
 <p>
-  <a className="button button--primary margin-right--sm" href="pathname:///vltl/resolve/BetaflightOSD.ttf" download>↓ Download BetaflightOSD.ttf</a>
-  <a className="button button--secondary button--outline" href="pathname:///vltl/resolve/BetaflightOSD-LICENSE.txt">License (GPL-3.0)</a>
+  <a className="button button--primary margin-right--sm" href="/vltl/resolve/BetaflightOSD.ttf" download>↓ Download BetaflightOSD.ttf</a>
+  <a className="button button--secondary button--outline" href="/vltl/resolve/BetaflightOSD-LICENSE.txt">License (GPL-3.0)</a>
 </p>
 
 <small className="site-muted">Converted from `default.mcm` in [betaflight/betaflight-configurator](https://github.com/betaflight/betaflight-configurator) (GPL-3.0). Capitals, digits and the usual punctuation; no symbols. Unofficial, not made or endorsed by Betaflight.</small>
@@ -198,7 +198,7 @@ If you trim the video or the timer on its own (not linked) after the script ran,
 
 - **The console shows an error, or nothing happens:** open your project and the timeline first, then paste again. Check that you copied the whole script.
 - **"Could not tell which clip on Video 1 is your video":** your video must be on Video 1. Put the playhead on it and run the script again. It also helps when the video in the lap timer has the same file name as the clip in Resolve.
-- **"Could not add the template":** add it by hand once. On the Edit page open **Effects → Titles**, drag **Text+** into the Media Pool, rename it `VLTL_TextPlus`, and run the script again.
+- **"Could not add the Text+ template":** add it by hand once per project. Download [VLTL-TextPlus.drb](pathname:///vltl/resolve/VLTL-TextPlus.drb), then in the Media Pool right-click an empty spot → **Import Bin…** and pick the file. Or, on the Edit page, open **Effects → Titles**, drag **Text+** into the Media Pool and rename it `VLTL_TextPlus`. Then run the script again. If it keeps failing, send the lines starting with `VLTL:` from the console to Max.
 - **The font looks wrong or is missing:** the font has to be installed on the computer that runs Resolve. For HDZero OSD, install it as in step 1 and restart Resolve. Resolve only reads its font list at start. If you typed a font name, check the spelling.
 - **I ran it twice and now there are two timers:** every run adds a new title on Video 2. Delete the extra one.
 - **The timers start at the wrong moment:** the marks come from the video loaded in the lap timer. Make sure it is the same file as in Resolve, check the lap marks, then copy and run the script again (after deleting the old timer).
