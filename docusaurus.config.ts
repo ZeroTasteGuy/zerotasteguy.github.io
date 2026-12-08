@@ -31,7 +31,7 @@ const config: Config = {
       'data-goatcounter': 'https://maxdax.goatcounter.com/count',
     },
   ],
-  clientModules: ['./src/goatcounter.ts'],
+  clientModules: ['./src/goatcounter.ts', './src/imageZoom.ts'],
 
   // Shown at the bottom of tools so you can tell which version is live.
   customFields: {

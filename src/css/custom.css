@@ -247,8 +247,7 @@ html {
 .pagination-nav__link:hover {
   border-color: var(--ifm-color-primary);
 }
-.theme-code-block,
-.markdown table {
+.theme-code-block {
   border-radius: 10px;
 }
 
@@ -395,9 +394,76 @@ a.site-card:hover {
   margin-bottom: 1rem;
 }
 
+/* ---- Docs: calm reading layout (tables, figures, section spacing) ---- */
+/* Sections: more air above each h2 and a thin rule, so long pages read as chapters. */
+.markdown > h2 {
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--site-line);
+}
+.markdown > h2 + p {
+  margin-top: 0.25rem;
+}
+
+/* Tables: full content width, horizontal rules only, no zebra stripes. */
+.markdown table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.25rem 0 1.75rem;
+  border: 1px solid var(--site-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--glass-bg);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.markdown table tr,
+.markdown table tr:nth-child(2n) {
+  background: transparent;
+  border: 0;
+}
+.markdown table th,
+.markdown table td {
+  border: 0;
+  border-top: 1px solid var(--site-line);
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+}
+.markdown table thead th {
+  border-top: 0;
+  background: var(--glass-item);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--site-muted);
+  white-space: nowrap;
+}
+.markdown table td:first-child {
+  font-weight: 500;
+}
+/* Two-column tables (key figures, parts): fixed label column, so they all line up. */
+.markdown table:has(thead th:nth-child(2):last-child) td:first-child,
+.markdown table:has(thead th:nth-child(2):last-child) th:first-child {
+  width: 36%;
+}
+@media (max-width: 600px) {
+  /* Narrow screens: tables scroll sideways instead of squeezing the columns. */
+  .markdown table {
+    display: block;
+    overflow-x: auto;
+  }
+  .markdown table:has(thead th:nth-child(2):last-child) {
+    display: table;
+  }
+}
+
 /* ---- Project docs: figures with captions ---- */
 .proj-fig {
-  margin: 1.25rem 0;
+  margin: 1.5rem 0 2rem;
 }
 .proj-fig p {
   margin: 0;
@@ -407,20 +473,69 @@ a.site-card:hover {
   width: 100%;
   border: 1px solid var(--site-line);
   border-radius: 10px;
+  height: auto;
+  cursor: zoom-in;
 }
 .proj-fig figcaption {
   color: var(--site-muted);
   font-size: 0.85rem;
-  margin-top: 0.4rem;
+  line-height: 1.45;
+  margin-top: 0.5rem;
 }
 .proj-fig--narrow {
   max-width: 520px;
 }
+/* Image grids: every tile has the same 4:3 frame, captions start on one line. */
 .proj-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 0 1rem;
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 2rem;
+}
+.proj-grid .proj-fig {
+  margin: 0;
+}
+.proj-grid .proj-fig img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+/* Drawings, CAD renders and screenshots: show the whole image inside the frame. */
+.proj-grid--contain .proj-fig img {
+  object-fit: contain;
+  background: #fff;
+  padding: 0.5rem;
+}
+.proj-grid .proj-fig--contain img {
+  object-fit: contain;
+  background: #1f1f23;
+}
+@media (max-width: 600px) {
+  .proj-grid:not(.proj-grid--contain) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proj-grid--contain {
+    gap: 0.75rem;
+  }
+}
+
+/* Click a figure to see it full size (src/imageZoom.ts). No animation. */
+.img-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(10, 10, 12, 0.88);
+  cursor: zoom-out;
+}
+.img-zoom img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #fff;
 }
 
 /* ---- About page ---- */
