@@ -597,11 +597,15 @@ a.site-card:hover,
 .navbar-sidebar__close:hover {
   background: var(--glass-item-hover);
 }
-.navbar__toggle {
-  min-width: 44px;
-  min-height: 44px;
-  display: inline-grid;
-  place-items: center;
+/* Only below Docusaurus' 997 px breakpoint: on wider screens there is no
+   sidebar menu, so the hamburger must stay hidden (Infima's display:none). */
+@media (max-width: 996px) {
+  .navbar__toggle {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-grid;
+    place-items: center;
+  }
 }
 /* Small links (footer, table of contents, breadcrumbs) get at least 24 px to tap. */
 .footer__link-item,
