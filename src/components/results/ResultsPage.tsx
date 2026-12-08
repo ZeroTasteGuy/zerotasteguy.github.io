@@ -55,7 +55,7 @@ export default function ResultsPage({data}: {data: ResultsData}): ReactNode {
   return (
     <Layout
       title={t('title', 'Race results')}
-      description={t('description', "Every FPV drone race Max (MAXDAX) has flown: place, field size, class and source for each race, with season summaries.")}>
+      description={t('description', "Every FPV drone race Max (MaxDax) has flown: place, field size, class and source for each race, with season summaries.")}>
       <main className="container margin-vert--xl">
         <Heading as="h1" className="section-title">
           <Translate id="results.title">Race results</Translate>
