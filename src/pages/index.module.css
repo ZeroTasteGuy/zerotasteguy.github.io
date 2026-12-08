@@ -83,6 +83,27 @@
   color: #c9c9cf;
 }
 
+/* Light mode: same lap-timer layout, but in light glass so it matches the page. */
+[data-theme='light'] .timing {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: #27272a;
+}
+[data-theme='light'] .timing:hover {
+  color: #18181b;
+}
+[data-theme='light'] .timingItem {
+  background: var(--glass-item);
+}
+[data-theme='light'] .timingNum {
+  color: #b8262b;
+}
+[data-theme='light'] .timingLabel {
+  color: #3f3f46;
+}
+
 .intro {
   text-align: center;
   padding: 1.25rem 1.5rem;
