@@ -35,6 +35,10 @@
     "message": "GitHub",
     "description": "The label of footer link with label=GitHub linking to https://github.com/ZeroTasteGuy"
   },
+  "link.item.label.Discord": {
+    "message": "Discord",
+    "description": "The label of footer link with label=Discord linking to https://discord.com/users/719888102218399754"
+  },
   "link.title.Legal": {
     "message": "Rechtliches",
     "description": "The title of the footer links column with title=Legal in the footer"
