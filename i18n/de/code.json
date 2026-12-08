@@ -39,7 +39,7 @@
     "message": "Ich bin stellvertretender Leiter der Drohnenabteilung des TSV Korntal und mache {rd} bei Rennen des TSV Korntal und von Aircrasher. 2026 habe ich die {euc} in Aichtal mitorganisiert: 104 Piloten aus rund 21 Ländern."
   },
   "home.description": {
-    "message": "Kostenlose FPV-Tools, die direkt im Browser laufen, Anleitungen dazu, Projektberichte und alle Rennergebnisse von FPV-Racer Max (MAXDAX)."
+    "message": "Kostenlose FPV-Tools, die direkt im Browser laufen, Anleitungen dazu, Projektberichte und alle Rennergebnisse von FPV-Racer Max (MaxDax)."
   },
   "home.intro.title": {
     "message": "FPV-Tools, Anleitungen und Rennergebnisse"
@@ -489,7 +489,7 @@
     "message": "Länder"
   },
   "results.description": {
-    "message": "Alle FPV-Rennen von Max (MAXDAX): Platz, Teilnehmerzahl, Klasse und Quelle für jedes Rennen, mit Saisonübersichten."
+    "message": "Alle FPV-Rennen von Max (MaxDax): Platz, Teilnehmerzahl, Klasse und Quelle für jedes Rennen, mit Saisonübersichten."
   },
   "results.empty": {
     "message": "Noch keine Rennergebnisse."

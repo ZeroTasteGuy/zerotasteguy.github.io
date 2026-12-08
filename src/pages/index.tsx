@@ -187,7 +187,7 @@ export default function Home(): ReactNode {
       title={translate({id: 'home.title', message: 'FPV racing tools, docs and race results'})}
       description={translate({
         id: 'home.description',
-        message: 'Free FPV tools that run in your browser, guides for each of them, build write-ups and every race result of FPV racer Max (MAXDAX).',
+        message: 'Free FPV tools that run in your browser, guides for each of them, build write-ups and every race result of FPV racer Max (MaxDax).',
       })}>
       <div className={styles.heroBg} aria-hidden="true" />
       <main className={`container ${styles.page}`}>
