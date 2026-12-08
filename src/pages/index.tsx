@@ -153,7 +153,7 @@ const follow = [
   {icon: I.YouTube, name: 'YouTube', handle: '@maxdax_fpv', href: 'https://www.youtube.com/@maxdax_fpv'},
   {icon: I.Instagram, name: 'Instagram', handle: '@maxdax_fpv', href: 'https://www.instagram.com/maxdax_fpv/'},
   {icon: I.GitHub, name: 'GitHub', handle: 'ZeroTasteGuy', href: 'https://github.com/ZeroTasteGuy'},
-  {icon: I.Discord, name: 'Discord', handle: 'ZeroTasteGuy'},
+  {icon: I.Discord, name: 'Discord', handle: 'ZeroTasteGuy', href: 'https://discord.com/users/719888102218399754'},
 ];
 
 // Timing strip under the wordmark: all-time totals from /results, shown like a lap timer.

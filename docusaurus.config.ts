@@ -130,9 +130,7 @@ const config: Config = {
             {label: 'YouTube', href: 'https://www.youtube.com/@maxdax_fpv'},
             {label: 'Instagram', href: 'https://www.instagram.com/maxdax_fpv/'},
             {label: 'GitHub', href: 'https://github.com/ZeroTasteGuy'},
-            {
-              html: '<span class="footer__link-item" title="Discord username">Discord: ZeroTasteGuy</span>',
-            },
+            {label: 'Discord', href: 'https://discord.com/users/719888102218399754'},
           ],
         },
         {
