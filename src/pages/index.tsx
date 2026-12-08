@@ -92,7 +92,7 @@ function useAbout(): AboutBox[] {
       title: translate({id: 'home.about.laps.title', message: 'Lap timing'}),
       text: (
         <Translate id="home.about.laps.text" values={{link: <a href="/vltl/">Video Lap Tracking Lab</a>}}>
-          {'{link} times laps frame by frame from your DVR. At races I fly with lap timers and help run them, and I build my own lap timers based on the ESP32-C5.'}
+          {'{link} times laps frame by frame from your DVR. At races I run the timing, and I have built several lap timers myself.'}
         </Translate>
       ),
     },
@@ -110,7 +110,7 @@ function useAbout(): AboutBox[] {
               </Link>
             ),
           }}>
-          {'Race gates and event hardware: crash-resistant gates for my club, aluminium gates for the European Championship designed in FreeCAD, and a plug-in Eurobox system for race control. All documented under {link}.'}
+          {'Race gates and event hardware: crash-resistant gates for my club, aluminium gates for the European Championship designed in FreeCAD, and a plug-in Eurobox system for race control (in progress). All documented under {link}.'}
         </Translate>
       ),
     },
@@ -141,7 +141,7 @@ function useAbout(): AboutBox[] {
               <Link to="/docs/projects/eu-champs-race-gates/">MultiGP European Championship</Link>
             ),
           }}>
-          {"I'm deputy head of the TSV Korntal drone department and do {rd} at races for TSV Korntal and Aircrasher. In 2026 I co-organised the {euc} in Aichtal: 104 pilots from about 21 countries."}
+          {"I'm deputy head of the TSV Korntal drone department and do {rd} at races for TSV Korntal and Aircrasher. In 2026 I co-organised the {euc} in Aichtal: 106 pilots from about 21 countries."}
         </Translate>
       ),
     },
@@ -209,7 +209,7 @@ export default function Home(): ReactNode {
           </p>
           <p>
             <Translate id="home.intro.p2">
-              From lap timing on your goggle footage to race results, everything I build and fly ends up here.
+              Also here: documentation of my projects and my race results.
             </Translate>
           </p>
         </div>

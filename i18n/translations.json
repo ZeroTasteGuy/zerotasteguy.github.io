@@ -11,38 +11,38 @@
   },
   "docs/projects/eu-champs-race-gates.mdx": {
     "source": "en",
-    "en": "9fca9f8f16c5a80f",
+    "en": "7a9e10f3a2d81cab",
     "de": "32a9873d9c912d01"
   },
   "docs/projects/index.md": {
     "source": "en",
-    "en": "3f7d5b3d6cd5720b",
+    "en": "124a30d29fc930dc",
     "de": "e606b323d5e26d8c"
   },
   "docs/projects/race-direction-and-timing.mdx": {
     "source": "en",
-    "en": "8e214609f0081bf6",
+    "en": "3c9507f8bb968814",
     "de": "166df674753d7dfa"
   },
   "docs/projects/tsv-korntal-race-gates.mdx": {
     "source": "en",
-    "en": "ed2ad196d2e316f5",
+    "en": "e85d52ad383a0aec",
     "de": "4e2b4073bb064c1e"
   },
   "docs/vltl/index.md": {
     "source": "en",
-    "en": "3580c06d4032b65b",
-    "de": "0dc5c53add1be2e6"
+    "en": "61ece1307cadba61",
+    "de": "b442acfac13a3494"
   },
   "docs/vltl/resolve-guide.mdx": {
     "source": "en",
-    "en": "f4af2dd5843b86c4",
-    "de": "8f5d38b8ad9c9eb1"
+    "en": "fae71fc32953aeb2",
+    "de": "788acb4624f6ddbf"
   },
   "src/pages/about.mdx": {
     "source": "en",
-    "en": "22811b041184b18a",
-    "de": "b7d19788cdd3cf41"
+    "en": "67bf0e3c16ca69f0",
+    "de": "b8901b6744ab9cf3"
   },
   "src/pages/impressum.mdx": {
     "source": "en",
@@ -51,7 +51,7 @@
   },
   "src/pages/privacy.mdx": {
     "source": "en",
-    "en": "69ea6a2201aec84f",
+    "en": "4f2257d21c70e9d7",
     "de": "930e1ec2174690fd"
   }
 }

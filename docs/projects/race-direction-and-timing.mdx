@@ -20,7 +20,7 @@ Since 2025 I have taken on this role on a voluntary basis, separate from my posi
 |---|---|---|
 | Whoop races, TSV Korntal | 3 | Organisation and race direction, 20 to 30 pilots each |
 | MultiGP Global Qualifiers, TSV Korntal | 2 | Organisation and race direction |
-| FAI and DCS races, Aircrasher chapter | regularly | Race direction or timing, considerably larger fields |
+| FAI and DCS races, Aircrasher chapter | several | Race direction or timing, larger fields |
 
 <figure className="proj-fig">
 
@@ -73,28 +73,28 @@ Planning largely complete (October 2026). Purchasing and the build of the first 
 
 ### Problem and objective
 
-The club's race hardware is spread over many different cases, and cables are often missing at the venue. I am leading the club's switch to a uniform set of Auer Euroboxes. Every box is a pre-wired, plug-in module that can be set up in under two minutes. The system must replace all functions of the old cases and add new ones: live video, video wall, network and streaming, timing and RF monitoring.
+The club's race hardware is spread over many different cases, and cables are often missing at the venue. I am planning the club's switch to a uniform set of Auer Euroboxes. Each box is to be a pre-wired, plug-in module that can be set up in under two minutes. The system must replace all functions of the old cases and add new ones: live video, video wall, network and streaming, timing and RF monitoring.
 
 ### System architecture
 
 | Box | Contents | Connection | Status |
 |---|---|---|---|
-| EventVRX box A | HDZero EventVRX 4-channel receiver and capture | USB 3 to laptop | active |
-| EventVRX box B | HDZero EventVRX 4-channel receiver and capture | USB 3 to laptop | active |
-| Video wall box | 2×2 controller for 4 monitors | HDMI from laptop | active |
-| Network box | LTE router and PoE+ switch | LAN to laptop, timer and SDR | active |
-| Laptop / OBS box | Race control and streaming | – | on hold |
-| Timer box | NuclearHazard timer, powered over PoE | PoE+ | on hold |
-| HackRF box | Web SDR for 5.8 GHz band monitoring | LAN | on hold |
+| EventVRX box A | HDZero EventVRX 4-channel receiver and capture | USB 3 to laptop | first build |
+| EventVRX box B | HDZero EventVRX 4-channel receiver and capture | USB 3 to laptop | first build |
+| Video wall box | 2×2 controller for 4 monitors | HDMI from laptop | first build |
+| Network box | LTE router and PoE+ switch | LAN to laptop, timer and SDR | first build |
+| Laptop / OBS box | Race control and streaming | – | later |
+| Timer box | NuclearHazard timer, powered over PoE | PoE+ | later |
+| HackRF box | Web SDR for 5.8 GHz band monitoring | LAN | later |
 
 Mains power (230 V) is daisy-chained from box to box (C14 in, C13 out, max. 10 A). Each box contains a Mean Well 12 V power supply with a fused output for every device. The two EventVRX boxes have forced ventilation with dust filters, and the receivers' antenna connectors go straight through the box wall.
 
 ### Standards, safety and budget
 
 - **Common standards:** connectors only on the sides, real panel-mount sockets instead of loose couplers, 3D-printed handles, mounts and connector plates.
-- **Cables:** every box carries its own cables; a five-colour code with matching rings at both cable ends shows which cable belongs to which box.
+- **Cables:** every box carries its own cables; a five-color code with matching rings at both cable ends shows which cable belongs to which box.
 - **Electrical safety:** 230 V internal wiring with protective earth, fused 12 V distribution, printed touch guards, inspection by a qualified electrician planned.
-- **Budget:** target approx. EUR 800. The active scope (two EventVRX boxes, video wall, network, cables, labelling) comes to approx. EUR 695–715. Re-sourcing the panel-mount connectors cut their cost from approx. EUR 96 to EUR 72. Laptop, HackRF and timer boxes (approx. EUR 450–530) were deliberately put on hold to stay within budget.
+- **Budget:** target approx. EUR 800. The first build (two EventVRX boxes, video wall, network, cables, labelling) comes to approx. EUR 695–715. Re-sourcing the panel-mount connectors cut their cost from approx. EUR 96 to EUR 72. Laptop, HackRF and timer boxes (approx. EUR 450–530) were deliberately put on hold to stay within budget.
 
 The planning is documented with layout plans, parts and cable lists, signal and power diagrams and cost breakdowns.
 
@@ -107,10 +107,10 @@ Feedback from pilots on the races has always been very positive. At our last Mul
 | Races directed at TSV Korntal | 5 (3 Whoop races, 2 MultiGP Global Qualifiers) |
 | Pilots per Whoop race | 20–30 |
 | Timing at races | ImmersionRC LapRF with LiveTime |
-| Eurobox budget (active scope) | approx. EUR 700 of EUR 800 |
+| Eurobox budget (first build, planned) | approx. EUR 700 of EUR 800 |
 
 ## Conclusion
 
-Running races combines organisation, technology and communication: the event only works if the schedule, the timing system and the people on site work together. Testing several timing systems showed how much a reliable hardware base that is quick to set up matters on race day.
+Testing several timing systems showed that what matters most on race day is hardware that is reliable and quick to set up.
 
-**Outlook.** The Eurobox system turns this experience into a standard setup. Once the first boxes are built, setup time at every race will drop and missing cables will no longer be an issue.
+**Outlook.** The first boxes are to be built next. The goal is a shorter setup at every race and no more missing cables.
