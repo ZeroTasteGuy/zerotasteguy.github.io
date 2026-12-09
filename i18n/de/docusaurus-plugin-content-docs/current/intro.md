@@ -10,7 +10,7 @@ import DocTiles from '@site/src/components/DocTiles';
 
 # Anleitungen
 
-Anleitungen zu den Tools auf maxd.ax und die Dokumentation meiner Projekte.
+Anleitungen zu den Tools auf maxd.ax und Projektdokumentation.
 
 {/* Die Kacheln entstehen aus der Seitenleiste, neue Seiten erscheinen also von selbst. */}
 
