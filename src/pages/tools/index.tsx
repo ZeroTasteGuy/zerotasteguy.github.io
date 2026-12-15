@@ -25,7 +25,7 @@ function useTools() {
     {
       name: 'IMD Channel Calculator',
       to: '/tools/imd/',
-      docs: '/docs/imd/',
+      docs: '/docs/tools/imd/',
       preview: '/img/tools/imd.webp',
       text: translate({
         id: 'tools.imd.text',

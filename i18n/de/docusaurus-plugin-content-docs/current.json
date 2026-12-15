@@ -10,5 +10,9 @@
   "sidebar.docsSidebar.category.Projects": {
     "message": "Projekte",
     "description": "The label for category 'Projects' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Tools": {
+    "message": "Tools",
+    "description": "The label for category 'Tools' in sidebar 'docsSidebar'"
   }
 }
