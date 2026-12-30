@@ -31,7 +31,7 @@ const config: Config = {
       'data-goatcounter': 'https://maxdax.goatcounter.com/count',
     },
   ],
-  clientModules: ['./src/goatcounter.ts'],
+  clientModules: ['./src/goatcounter.ts', './src/imageZoom.ts'],
 
   // Shown at the bottom of tools so you can tell which version is live.
   customFields: {
@@ -81,6 +81,8 @@ const config: Config = {
   ],
 
   themeConfig: {
+    // Link preview (og:image / twitter:image) for every page. 1200x630, made by scripts/og-images.mjs.
+    image: 'img/og/default.png',
     colorMode: {
       defaultMode: 'light',
       respectPrefersColorScheme: false,
@@ -128,9 +130,15 @@ const config: Config = {
             {label: 'YouTube', href: 'https://www.youtube.com/@maxdax_fpv'},
             {label: 'Instagram', href: 'https://www.instagram.com/maxdax_fpv/'},
             {label: 'GitHub', href: 'https://github.com/ZeroTasteGuy'},
-            {
-              html: '<span class="footer__link-item" title="Discord username">Discord: ZeroTasteGuy</span>',
-            },
+            {label: 'Discord', href: 'https://discord.com/users/719888102218399754'},
+          ],
+        },
+        {
+          title: 'Legal',
+          items: [
+            {label: 'Impressum', to: '/impressum/'},
+            {label: 'Privacy', to: '/privacy/'},
+            {html: '<a class="footer__link-item" href="mailto:contact@maxd.ax">contact@maxd.ax</a>'},
           ],
         },
       ],

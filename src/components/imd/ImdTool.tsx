@@ -99,7 +99,7 @@ export default function ImdTool(): ReactNode {
           message:
             'When several pilots fly at once, their video transmitters mix and create interference (IMD) on other frequencies. Pick your channels and see where it lands, or let the calculator find the cleanest set.',
         })}{' '}
-        <Link to="/docs/imd/">{translate({id: 'imd.introDocs', message: 'How it works'})}</Link>
+        <Link to="/docs/tools/imd/">{translate({id: 'imd.introDocs', message: 'How it works'})}</Link>
       </p>
 
       <section id="imd-chart" className={`glass ${styles.card}`}>

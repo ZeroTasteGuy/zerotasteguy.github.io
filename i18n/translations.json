@@ -1,9 +1,4 @@
 {
-  "docs/imd/index.md": {
-    "source": "en",
-    "en": "0cc67c39383cdb83",
-    "de": "44faf57fc5c9bc60"
-  },
   "docs/intro.md": {
     "source": "en",
     "en": "e6032516287cea3b",
@@ -11,37 +6,52 @@
   },
   "docs/projects/eu-champs-race-gates.mdx": {
     "source": "en",
-    "en": "ff1ec79b4f4a1049",
-    "de": "83b1818b5e574f02"
+    "en": "7a9e10f3a2d81cab",
+    "de": "32a9873d9c912d01"
   },
   "docs/projects/index.md": {
     "source": "en",
-    "en": "be543cf4785c6852",
-    "de": "f02e19fa89ff3cd4"
+    "en": "124a30d29fc930dc",
+    "de": "e606b323d5e26d8c"
   },
   "docs/projects/race-direction-and-timing.mdx": {
     "source": "en",
-    "en": "8e214609f0081bf6",
+    "en": "3c9507f8bb968814",
     "de": "166df674753d7dfa"
   },
   "docs/projects/tsv-korntal-race-gates.mdx": {
     "source": "en",
-    "en": "ed2ad196d2e316f5",
+    "en": "e85d52ad383a0aec",
     "de": "4e2b4073bb064c1e"
+  },
+  "docs/tools/imd.md": {
+    "source": "en",
+    "en": "0cc67c39383cdb83",
+    "de": "44faf57fc5c9bc60"
   },
   "docs/vltl/index.md": {
     "source": "en",
-    "en": "3580c06d4032b65b",
-    "de": "0dc5c53add1be2e6"
+    "en": "61ece1307cadba61",
+    "de": "b442acfac13a3494"
   },
   "docs/vltl/resolve-guide.mdx": {
     "source": "en",
-    "en": "dab56f3d7c01c5ec",
-    "de": "d79ee7a44b3c3e2a"
+    "en": "fae71fc32953aeb2",
+    "de": "788acb4624f6ddbf"
   },
   "src/pages/about.mdx": {
     "source": "en",
-    "en": "79d1282f41c20322",
-    "de": "92a4c4b43be8b5ed"
+    "en": "67bf0e3c16ca69f0",
+    "de": "b8901b6744ab9cf3"
+  },
+  "src/pages/impressum.mdx": {
+    "source": "en",
+    "en": "c7d30b116c137c2a",
+    "de": "ee197d474fbb1fc9"
+  },
+  "src/pages/privacy.mdx": {
+    "source": "en",
+    "en": "4f2257d21c70e9d7",
+    "de": "930e1ec2174690fd"
   }
 }

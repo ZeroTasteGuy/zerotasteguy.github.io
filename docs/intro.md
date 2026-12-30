@@ -9,7 +9,7 @@ import DocTiles from '@site/src/components/DocTiles';
 
 # Docs
 
-Guides for the tools on maxd.ax, and documentation of my projects.
+Guides for the tools on maxd.ax, and project documentation.
 
 {/* The tiles below are made from the sidebar, so new pages show up on their own. */}
 
