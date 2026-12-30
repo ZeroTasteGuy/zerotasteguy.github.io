@@ -47,7 +47,7 @@ export default function EventPage({result: r}: {result: RaceResult}): ReactNode 
   ];
   return (
     <Layout
-      title={translate({id: 'results.event.pageTitle', message: '{event} – Race results'}, {event: r.event})}
+      title={translate({id: 'results.event.pageTitle', message: '{event}'}, {event: r.event})}
       description={translate(
         {id: 'results.event.description', message: "Max's result at {event}, {date}."},
         {event: r.event, date: formatDates(r, lang)},

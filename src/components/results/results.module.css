@@ -13,10 +13,14 @@
   flex-direction: column;
   justify-content: flex-start;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s ease, box-shadow 0.2s;
 }
-.summary:hover {
+.summary:hover,
+.summary:focus-visible {
   background: var(--glass-bg-hover);
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--ifm-color-primary) 45%, transparent);
+  box-shadow: 0 24px 30px -12px rgba(0, 0, 0, 0.2);
 }
 .summaryActive {
   border-color: var(--ifm-color-primary);
@@ -97,8 +101,18 @@
   background: transparent;
   border: 0;
 }
+.table tbody tr {
+  transition: background 0.15s, box-shadow 0.15s;
+}
 .table tbody tr:hover {
-  background: var(--glass-item);
+  background: var(--glass-item-hover);
+  box-shadow: inset 3px 0 var(--ifm-color-primary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .summary,
+  .table tbody tr {
+    transition: none;
+  }
 }
 .table .num {
   text-align: right;
@@ -173,4 +187,10 @@
   .table td {
     padding: 0.5rem 0.4rem;
   }
+}
+
+/* Event links in the table: at least 24 px to tap. */
+.table td a {
+  display: inline-block;
+  padding: 2px 0;
 }

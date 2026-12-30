@@ -7,17 +7,17 @@ translated_from: en
 
 # Rennleitung und Zeitnahme
 
-Hier geht es um meine ehrenamtliche Arbeit als Rennleiter und Zeitnehmer bei FPV-Drohnenrennen und um die Planung eines modularen „Eurobox“-Hardwaresystems für die Drohnenabteilung des TSV Korntal.
+Hier geht es um ehrenamtliche Rennleitung und Zeitnahme bei FPV-Drohnenrennen und um die Planung eines modularen „Eurobox“-Hardwaresystems für die Drohnenabteilung des TSV Korntal.
 
 ## Hintergrund
 
 Bei einem FPV-Drohnenrennen hat die Rennleitung das Sagen: Sie baut den Veranstaltungsort auf, richtet das Zeitmesssystem ein, plant die Läufe, koordiniert die Frequenzen, führt die Streckenbegehung durch, leitet die Pilotenbesprechung und wertet die Ergebnisse aus. Hinter jedem Renntag steht eine mobile technische Anlage aus Videoempfängern, Zeitmesshardware, einem Computer, Netzwerk und Bildschirmen, die jedes Mal auf- und abgebaut werden muss.
 
-## Meine Rolle und mein Aufgabenbereich
+## Umfang
 
-Seit 2025 übernehme ich diese Aufgabe ehrenamtlich, unabhängig von meiner Position als stellvertretender Leiter der Drohnenabteilung des TSV Korntal.
+Rennen mit ehrenamtlicher Rennleitung und Zeitnahme seit 2025:
 
-| Veranstaltung | Anzahl | Meine Rolle |
+| Veranstaltung | Anzahl | Rolle |
 |---|---|---|
 | Whoop-Rennen, TSV Korntal | 3 | Organisation und Rennleitung, jeweils 20 bis 30 Piloten |
 | MultiGP Global Qualifiers, TSV Korntal | 2 | Organisation und Rennleitung |
@@ -34,7 +34,7 @@ Seit 2025 übernehme ich diese Aufgabe ehrenamtlich, unabhängig von meiner Posi
 
 ### Vorbereitung und Aufbau
 
-Bei den Rennen des TSV Korntal habe ich die Organisation von Anfang bis Ende übernommen:
+Die Organisation eines Rennens beim TSV Korntal umfasst alles von Anfang bis Ende:
 
 - Termin festlegen und alle Aufgaben planen, die vor dem Rennen erledigt sein müssen.
 - Ausrüstung organisieren, zum Beispiel Tische, Stühle und den Beamer.
@@ -43,7 +43,7 @@ Bei den Rennen des TSV Korntal habe ich die Organisation von Anfang bis Ende üb
 
 ### Renntag
 
-Am Renntag habe ich den Streckenrundgang und die Pilotenbesprechung geleitet und den Rennplan im Blick behalten. Streitigkeiten haben wir gemeinsam in einer Gruppenentscheidung geklärt.
+Am Renntag leitet die Rennleitung den Streckenrundgang und die Pilotenbesprechung und behält den Rennplan im Blick. Streitigkeiten werden gemeinsam in einer Gruppenentscheidung geklärt.
 
 <figure className="proj-fig proj-fig--narrow">
 
@@ -54,14 +54,14 @@ Am Renntag habe ich den Streckenrundgang und die Pilotenbesprechung geleitet und
 
 ### Zeitmesssysteme
 
-Die Rundenzeiten werden anhand des 5,8-GHz-Videosignals jeder Drohne gemessen, sodass die Drohnen keinen zusätzlichen Transponder benötigen. Bei unseren Rennen haben wir ImmersionRC LapRF-Hardware mit LiveTime verwendet. Außerdem haben wir mehrere andere Software- und Hardware-Optionen getestet:
+Die Rundenzeiten werden anhand des 5,8-GHz-Videosignals jeder Drohne gemessen, sodass die Drohnen keinen zusätzlichen Transponder benötigen. Bei den Rennen des TSV Korntal kommt ImmersionRC LapRF-Hardware mit LiveTime zum Einsatz. Außerdem wurden mehrere andere Software- und Hardware-Optionen getestet:
 
 | System | Typ und Verwendung |
 |---|---|
-| LiveTime | Rennsoftware, die wir bei unseren Rennen nutzen; verteilt die Frequenzen automatisch |
+| LiveTime | Rennsoftware, die bei den Rennen des TSV Korntal läuft; verteilt die Frequenzen automatisch |
 | RotorHazard, FPVTrackside | Rennsoftware, getestet |
 | NuclearHazard | Zeitmesshardware für RotorHazard, getestet |
-| ImmersionRC LapRF | Kommerzielle Zeitmesshardware, die wir bei unseren Rennen nutzen, von einem anderen Verein ausgeliehen |
+| ImmersionRC LapRF | Kommerzielle Zeitmesshardware, die bei den Rennen des TSV Korntal im Einsatz ist, von einem anderen Verein ausgeliehen |
 | ZippyDecoder | Open-Source-Decoder (Raspberry Pi mit Empfänger-Nodes) für LiveTime, getestet |
 
 ## Eurobox-System
@@ -74,7 +74,7 @@ Die Planung ist weitgehend abgeschlossen (Oktober 2026). Die Beschaffung und der
 
 ### Problem und Zielsetzung
 
-Unsere Rennausrüstung ist aktuell auf zig Koffer verteilt, und vor Ort fehlen ständig Kabel. Ich leite gerade die Umstellung des Vereins auf einen einheitlichen Satz Auer-Euroboxen. Jede Box ist ein fertig verkabeltes Steckmodul, das in unter zwei Minuten aufgebaut ist. Das System muss alle Funktionen der alten Koffer ersetzen und neue hinzufügen: Live-Video, Videowand, Netzwerk und Streaming, Zeitmessung und HF-Überwachung.
+Die Rennausrüstung des Vereins ist aktuell auf zig Koffer verteilt, und vor Ort fehlen ständig Kabel. Geplant ist die Umstellung auf einen einheitlichen Satz Auer-Euroboxen. Jede Box ist ein fertig verkabeltes Steckmodul, das in unter zwei Minuten aufgebaut ist. Das System muss alle Funktionen der alten Koffer ersetzen und neue hinzufügen: Live-Video, Videowand, Netzwerk und Streaming, Zeitmessung und HF-Überwachung.
 
 ### Systemarchitektur
 
@@ -95,13 +95,13 @@ Die Netzstromversorgung (230 V) wird von Box zu Box in Reihe geschaltet (C14-Ein
 - **Gemeinsame Standards:** Anschlüsse nur an den Seiten, echte Einbausteckdosen statt loser Kupplungen, 3D-gedruckte Griffe, Halterungen und Anschlussplatten.
 - **Kabel:** Jede Box hat ihre eigenen Kabel dabei; ein Farbcode aus fünf Farben mit passenden Ringen an beiden Kabelenden zeigt, welches Kabel zu welcher Box gehört.
 - **Elektrische Sicherheit:** 230-V-Innenverkabelung mit Schutzleiter, abgesicherte 12-V-Verteiler, gedruckte Berührungsschutz-Abdeckungen, Überprüfung durch einen qualifizierten Elektriker geplant.
-- **Budget:** Ziel ca. 800 Euro. Der aktive Umfang (zwei EventVRX-Boxen, Videowand, Netzwerk, Kabel, Beschriftung) beläuft sich auf ca. 695–715 Euro. Durch den Einkauf der Steckverbinder für die Schalttafelmontage konnten wir die Kosten von etwa 96 auf 72 Euro drücken. Laptop, HackRF und Timer-Boxen (rund 450–530 Euro) haben wir erst mal auf Eis gelegt, damit wir im Budget bleiben.
+- **Budget:** Ziel ca. 800 Euro. Der aktive Umfang (zwei EventVRX-Boxen, Videowand, Netzwerk, Kabel, Beschriftung) beläuft sich auf ca. 695–715 Euro. Durch den Einkauf der Steckverbinder für die Schalttafelmontage sanken die Kosten von etwa 96 auf 72 Euro. Laptop, HackRF und Timer-Boxen (rund 450–530 Euro) liegen erst mal auf Eis, damit das Budget eingehalten wird.
 
-Die Planung dokumentiere ich mit Lageplänen, Teile- und Kabellisten, Signal- und Stromversorgungsdiagrammen sowie Kostenaufstellungen.
+Die Planung ist dokumentiert mit Lageplänen, Teile- und Kabellisten, Signal- und Stromversorgungsdiagrammen sowie Kostenaufstellungen.
 
 ## Ergebnis
 
-Das Feedback der Piloten zu den Rennen war stets sehr positiv. Bei unserem letzten MultiGP Global Qualifier, der zu Beginn der Saison stattfand, wurden die vier weltweit schnellsten Zeiten kurzzeitig bei unserer Veranstaltung erzielt, und eine Zeit aus unserem Qualifier landete unter den globalen Top 10.
+Das Feedback der Piloten zu den Rennen war stets sehr positiv. Beim letzten MultiGP Global Qualifier des TSV Korntal, der zu Beginn der Saison stattfand, wurden die vier weltweit schnellsten Zeiten kurzzeitig bei dieser Veranstaltung erzielt, und eine Zeit aus diesem Qualifier landete unter den globalen Top 10.
 
 | Kennzahl | Wert |
 |---|---|
@@ -114,4 +114,4 @@ Das Feedback der Piloten zu den Rennen war stets sehr positiv. Bei unserem letzt
 
 Rennen verlangen Organisation, Technik und Kommunikation: Das Ganze läuft nur, wenn Zeitplan, Zeitmessung und die Leute vor Ort gut zusammenarbeiten. Der Test verschiedener Systeme hat gezeigt, wie wichtig am Renntag eine zuverlässige Hardware-Basis ist, die sich schnell aufbauen lässt.
 
-**Ausblick:** Sobald die ersten Euroboxen gebaut sind, sparen wir bei jedem Rennen Aufbauzeit, und fehlende Kabel gehören der Vergangenheit an.
+**Ausblick:** Sobald die ersten Euroboxen gebaut sind, spart jedes Rennen Aufbauzeit, und fehlende Kabel gehören der Vergangenheit an.

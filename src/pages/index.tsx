@@ -7,6 +7,7 @@ import Sponsors from '@site/src/components/Sponsors';
 import * as I from '@site/src/components/home/Icons';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import type {LatestData, LatestRace} from '@site/plugins/latest';
+import type {YearSummary} from '@site/plugins/race-results/types';
 import {countryName, formatDate, formatDates, medal, ordinal, statusLabel, useLang, type Lang} from '@site/src/components/results/format';
 import styles from './index.module.css';
 
@@ -91,7 +92,7 @@ function useAbout(): AboutBox[] {
       title: translate({id: 'home.about.laps.title', message: 'Lap timing'}),
       text: (
         <Translate id="home.about.laps.text" values={{link: <a href="/vltl/">Video Lap Tracking Lab</a>}}>
-          {'{link} times laps frame by frame from your DVR. At races I fly with lap timers and help run them, and I build my own lap timers based on the ESP32-C5.'}
+          {'{link} times laps frame by frame from your DVR. At races I run the timing, and I have built several lap timers myself.'}
         </Translate>
       ),
     },
@@ -109,7 +110,7 @@ function useAbout(): AboutBox[] {
               </Link>
             ),
           }}>
-          {'Race gates and event hardware: crash-resistant gates for my club, aluminium gates for the European Championship designed in FreeCAD, and a plug-in Eurobox system for race control. All documented under {link}.'}
+          {'Race gates and event hardware: crash-resistant gates for my club, aluminium gates for the European Championship designed in FreeCAD, and a plug-in Eurobox system for race control (in progress). All documented under {link}.'}
         </Translate>
       ),
     },
@@ -140,7 +141,7 @@ function useAbout(): AboutBox[] {
               <Link to="/docs/projects/eu-champs-race-gates/">MultiGP European Championship</Link>
             ),
           }}>
-          {"I'm deputy head of the TSV Korntal drone department and do {rd} at races for TSV Korntal and Aircrasher. In 2026 I co-organised the {euc} in Aichtal: 104 pilots from about 21 countries."}
+          {"I'm deputy head of the TSV Korntal drone department and do {rd} at races for TSV Korntal and Aircrasher. In 2026 I co-organised the {euc} in Aichtal: 106 pilots from about 21 countries."}
         </Translate>
       ),
     },
@@ -152,8 +153,30 @@ const follow = [
   {icon: I.YouTube, name: 'YouTube', handle: '@maxdax_fpv', href: 'https://www.youtube.com/@maxdax_fpv'},
   {icon: I.Instagram, name: 'Instagram', handle: '@maxdax_fpv', href: 'https://www.instagram.com/maxdax_fpv/'},
   {icon: I.GitHub, name: 'GitHub', handle: 'ZeroTasteGuy', href: 'https://github.com/ZeroTasteGuy'},
-  {icon: I.Discord, name: 'Discord', handle: 'ZeroTasteGuy'},
+  {icon: I.Discord, name: 'Discord', handle: 'ZeroTasteGuy', href: 'https://discord.com/users/719888102218399754'},
 ];
+
+// Timing strip under the wordmark: all-time totals from /results, shown like a lap timer.
+function TimingStrip(): ReactNode {
+  const {totals} = (usePluginData('race-results') as {totals?: YearSummary} | undefined) ?? {};
+  if (!totals || !totals.races) return null;
+  const items = [
+    {n: totals.races, label: translate({id: 'home.timing.races', message: 'races'})},
+    {n: totals.podiums, label: translate({id: 'home.timing.podiums', message: 'podiums'})},
+    {n: totals.wins, label: translate({id: 'home.timing.wins', message: 'wins'})},
+    {n: totals.countries.length, label: translate({id: 'home.timing.countries', message: 'countries'})},
+  ];
+  return (
+    <Link to="/results/" className={styles.timing}>
+      {items.map(i => (
+        <span key={i.label} className={styles.timingItem}>
+          <span className={styles.timingNum}>{String(i.n).padStart(2, '0')}</span>
+          <span className={styles.timingLabel}>{i.label}</span>
+        </span>
+      ))}
+    </Link>
+  );
+}
 
 export default function Home(): ReactNode {
   const latest = useLatest();
@@ -161,9 +184,10 @@ export default function Home(): ReactNode {
   const about = useAbout();
   return (
     <Layout
+      title={translate({id: 'home.title', message: 'FPV racing tools, docs and race results'})}
       description={translate({
         id: 'home.description',
-        message: 'FPV tools, documentation and race results by maxd.ax.',
+        message: 'Free FPV tools that run in your browser, guides for each of them, build write-ups and every race result of FPV racer Max (MaxDax).',
       })}>
       <div className={styles.heroBg} aria-hidden="true" />
       <main className={`container ${styles.page}`}>
@@ -171,6 +195,7 @@ export default function Home(): ReactNode {
           <Heading as="h1" className={styles.wordmark}>
             <span className={styles.wmAccent}>maxd</span>.ax
           </Heading>
+          <TimingStrip />
         </header>
 
         <div className={`glass ${styles.intro}`}>
@@ -184,7 +209,7 @@ export default function Home(): ReactNode {
           </p>
           <p>
             <Translate id="home.intro.p2">
-              From lap timing on your goggle footage to race results, everything I build and fly ends up here.
+              Also here: documentation of my projects and my race results.
             </Translate>
           </p>
         </div>

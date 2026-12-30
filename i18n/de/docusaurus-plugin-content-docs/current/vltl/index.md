@@ -8,7 +8,7 @@ translated_from: en
 
 Das [Video Lap Tracking Lab](pathname:///vltl/) (VLTL) läuft direkt im Browser. FPV-Video öffnen, jede Runde Bild für Bild markieren, und das Tool zeigt die beste Einzelrunde sowie die drei besten Runden am Stück. Nichts wird hochgeladen: Das Video bleibt auf dem eigenen Rechner.
 
-<a className="button button--primary" href="pathname:///vltl/" target="_self">Lap Timer öffnen</a>
+<a className="button button--primary" href="/vltl/" target="_self">Lap Timer öffnen</a>
 
 ## Anleitungen
 
